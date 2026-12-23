@@ -194,8 +194,7 @@ export const letterTopics = {
         <ol className="radioSteps">
           <li>Shift each letter forward by the key. After Z, go back to A.</li>
           <li>
-            Put the <strong>shifted</strong> letters on just two rails, top and bottom. Write down
-            the first and third letters, then the second and fourth.
+            Put the <strong>shifted</strong> letters on just two rails, top and bottom.
           </li>
         </ol>
         <Example>
