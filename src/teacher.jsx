@@ -447,7 +447,7 @@ export function Teacher({ room, project, preview }) {
           <img src="/sleuth.svg" alt="" width="220" />
           <h2>Ready for a challenge?</h2>
           <p>
-            Create a 10-minute session and give each team a private code. You control when the clock
+            Create a 5-minute session and give each team a private code. You control when the clock
             starts.
           </p>
           {create}
@@ -476,7 +476,7 @@ export function Teacher({ room, project, preview }) {
                     <>
                       <p>
                         Scan to join, then enter your team code.
-                        <br />6 puzzles · 10 minutes · 4–5 per team
+                        <br />6 puzzles · 5 minutes · 4–5 per team
                       </p>
                       {start}
                     </>
@@ -543,7 +543,7 @@ export function Teacher({ room, project, preview }) {
               }}
             >
               <p>
-                Six randomized puzzles per team. The 10-minute clock starts when you press Start
+                Six randomized puzzles per team. The 5-minute clock starts when you press Start
                 session.
               </p>
               <label>
@@ -562,7 +562,7 @@ export function Teacher({ room, project, preview }) {
             <>
               <p>
                 {count} {count === 1 ? "team has" : "teams have"} joined. Starting locks
-                registration and begins the 10-minute countdown for everyone.
+                registration and begins the 5-minute countdown for everyone.
               </p>
               <button className="primary wide" disabled={busy} onClick={() => act("start")}>
                 Start now

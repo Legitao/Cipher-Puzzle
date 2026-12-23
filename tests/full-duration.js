@@ -14,14 +14,14 @@ try {
   await student("join", { ...room, ticket: view.teams[0].ticket, name: "Timer" });
   await teacher("teacher/start", room);
   let data = await student("team");
-  assert.equal(data.deadline - data.started, 600000);
-  console.log("Running a full 10-minute session", new Date().toISOString());
+  assert.equal(data.deadline - data.started, 300000);
+  console.log("Running a full 5-minute session", new Date().toISOString());
   const start = performance.now();
-  await wait(595000);
+  await wait(295000);
   data = await student("answer", { answer: solve(data.puzzle), revision: data.revision });
   assert.equal(data.solved, 1);
   console.log("Accepted before expiration at", performance.now() - start);
-  await wait(Math.max(1000, 601000 - (performance.now() - start)));
+  await wait(Math.max(1000, 301000 - (performance.now() - start)));
   await student("answer", { answer: solve(data.puzzle), revision: data.revision }, 409);
   const end = await student("team");
   assert.equal(end.phase, "closed");

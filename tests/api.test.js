@@ -92,7 +92,7 @@ test("session links do not reveal puzzles, single-use tickets and late registrat
     "solved",
   ]);
   assert.equal(board.rooms.length, 0);
-  assert.equal(board.deadline - board.started, 600000);
+  assert.equal(board.deadline - board.started, 300000);
   const started = await student("team");
   assert.equal(started.puzzle.hint, null);
   assert.equal(started.puzzle.answer, undefined);
@@ -227,7 +227,7 @@ test("D1 deadline locks all clients even without a teacher tab", async () => {
   await teacher("teacher/start", room);
   const before = await student("team");
   await runtime.db
-    .prepare("UPDATE sessions SET started=started-600000 WHERE code=?")
+    .prepare("UPDATE sessions SET started=started-300000 WHERE code=?")
     .bind(room.code)
     .run();
   await student("answer", submit(before), 409);

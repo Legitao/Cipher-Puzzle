@@ -1,6 +1,6 @@
 # Codebreaker Challenge · The Last Transmission
 
-A research balloon has one last chance to send a storm photograph. In this English activity for grades 10–11, teams repair a radio signal, steer a relay drone and send a coded request for the image. Students manipulate bits directly in puzzle 2. The other five answers use letters. Teams of four or five share a laptop, tablet or phone. A teacher starts a 10-minute round and can project the countdown and standings.
+A research balloon has one last chance to send a storm photograph. In this English activity for grades 10–11, teams repair a radio signal, steer a relay drone and send a coded request for the image. Students manipulate bits directly in puzzle 2. The other five answers use letters. Teams of four or five share a laptop, tablet or phone. A teacher starts a 5-minute round and can project the countdown and standings.
 
 [Student entry](docs/Join.png) · [Puzzle](docs/Puzzle.png) · [How it works](docs/Knowledge.png) · [Teacher dashboard](docs/Teacher.png) · [Teacher preview](docs/Preview.png) · [Projector standings](docs/Projector.png)
 
@@ -43,7 +43,7 @@ This generates a private local teacher key on first use, applies the migrations 
 4. Open **Projector** on a second display, or share only the projector tab. It shows the common session code and a locally generated QR. The QR contains the join URL and the session code. It never contains a private team code.
 5. On the **same computer**, open the [student screen](http://127.0.0.1:4173) in a private window or another browser profile. Enter the session code, an unused team code and a team nickname. Use a separate browser profile for each team. Tabs in the same profile share a team cookie.
 6. Check the lobby, then select **Start session** and confirm. Starting closes registration. Students receive their first puzzle automatically. The projector shows up to eight ranked teams at once and rotates larger lists every eight seconds. Pause or page manually as needed.
-7. The session closes after ten minutes. **End session** closes it early. Select **New session** for the next class. Previous sessions remain in the dashboard selector until a teacher deletes them. Sign out after use.
+7. The session closes after five minutes. **End session** closes it early. Select **New session** for the next class. Previous sessions remain in the dashboard selector until a teacher deletes them. Sign out after use.
 
 The local server is loopback-only. A QR generated during a local rehearsal points to the computer's own loopback address and will not connect a separate phone. Use browser emulation for the rehearsal. Keep development and preview servers private. For a multi-device rehearsal use a new session on the live site.
 
@@ -53,16 +53,16 @@ During the round, students see the question first, followed by **How it works** 
 
 Students may use scratch paper throughout. No online searches. Rotate reading, decoding, checking and typing roles after each solve. A fifth team member can record the steps or keep time.
 
-A correct answer unlocks the next puzzle. These suggested times include all ten minutes.
+A correct answer unlocks the next puzzle. These suggested times include all five minutes.
 
 | Stage | What the team does | Suggested time |
 | --- | --- | --- |
-| 1. Identify the station | Use the Morse chart to read a four-letter call sign. Give one signal group to each member. | 1 min |
-| 2. Repair the signal | Rotate the incoming signal two places, then apply the XOR mask. Set both rows of switches to receive the field report. | 2 min |
-| 3. Scramble the report | Write the eight-letter report in a zigzag on three rails, then read the top, middle and bottom rows. | 1½ min |
-| 4. Send a coded reply | Apply the given Caesar shift to the call sign from the first puzzle. Continue at A after Z. | 1½ min |
-| 5. Guide the relay drone | Follow six instructions relative to the drone’s current heading on a 5 × 5 map. Select the six squares it visits. | 2 min |
-| 6. Request the storm photo | Shift the photo ID, then send its letters in two-rail order. A correct answer reveals the photograph. | 2 min |
+| 1. Identify the station | Use the Morse chart to read a four-letter call sign. Give one signal group to each member. | 30 sec |
+| 2. Repair the signal | Rotate the incoming signal two places, then apply the XOR mask. Set both rows of switches to receive the field report. | 1 min |
+| 3. Scramble the report | Write the eight-letter report in a zigzag on three rails, then read the top, middle and bottom rows. | 45 sec |
+| 4. Send a coded reply | Apply the given Caesar shift to the call sign from the first puzzle. Continue at A after Z. | 45 sec |
+| 5. Guide the relay drone | Follow six instructions relative to the drone’s current heading on a 5 × 5 map. Select the six squares it visits. | 1 min |
+| 6. Request the storm photo | Shift the photo ID, then send its letters in two-rail order. A correct answer reveals the photograph. | 1 min |
 
 The call sign reappears in puzzle 4. Puzzle 3 shows the field report received after puzzle 2, so teams can hand over the device after each puzzle. Letter case and spaces do not affect grading. On a laptop, press Enter to submit a text answer.
 
@@ -105,6 +105,6 @@ The mission is fictional. The photograph displayed after recovery is [Hurricane 
 | `npm run format:check` | Check source formatting |
 | `npm test` | Independent puzzle verification, ranking, local Worker and D1 integration tests |
 | `npm run test:e2e` | Launch an isolated local preview and exercise Chromium browser flows |
-| `npm run test:duration` | Real ten-minute boundary test in a separate local Worker and database |
+| `npm run test:duration` | Real five-minute boundary test in a separate local Worker and database |
 
 Stop any running preview before starting the browser tests. They use `/usr/bin/chromium` if present. Otherwise use `npx playwright install chromium` or set `CHROMIUM_PATH` to an installed Chromium executable. The tests use separate local D1 state. Setting `SHOTS` to a directory also captures example screenshots and print proofs with disposable test data.

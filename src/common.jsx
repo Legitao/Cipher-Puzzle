@@ -127,7 +127,7 @@ export function clock(ms, up = false) {
   return [Math.floor(sec / 60), sec % 60].map((n) => String(n).padStart(2, "0")).join(":");
 }
 export function Countdown({ data, time }) {
-  const ms = data.phase === "closed" ? 0 : data.started ? data.deadline - time : 600000;
+  const ms = data.phase === "closed" ? 0 : data.started ? data.deadline - time : 300000;
   return (
     <strong className={"timer" + (ms <= 60000 ? " urgent" : "")}>
       <Timer aria-hidden />
@@ -142,8 +142,7 @@ export function Info() {
         <Puzzle />6 puzzles
       </span>
       <span>
-        <Timer />
-        10 minutes
+        <Timer />5 minutes
       </span>
       <span>
         <UsersRound />
