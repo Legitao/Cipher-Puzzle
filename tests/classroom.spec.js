@@ -21,13 +21,13 @@ async function verifyKnowledge(page, i) {
   const panel = page.locator("#knowledge");
   await expect(button(page, "CS guide")).toHaveCount(0);
   await expect(page.locator("#guide")).toHaveCount(0);
-  await expect(button(page, "Helpful Knowledge")).toHaveCount(0);
+  await expect(button(page, "How it works")).toHaveCount(0);
   await expect(
     page.locator('[aria-controls="knowledge"], #knowledge button, #knowledge details'),
   ).toHaveCount(0);
   await expect(panel).toBeVisible();
   await expect(panel.getByRole("heading")).toHaveText(knowledgeTopics[i]);
-  await expect(panel.getByText("Helpful Knowledge", { exact: true })).toBeVisible();
+  await expect(panel.getByText("How it works", { exact: true })).toBeVisible();
   for (const topic of knowledgeTopics)
     if (topic !== knowledgeTopics[i]) await expect(panel).not.toContainText(topic);
   await expect(panel.locator(".guideExample")).toBeVisible();
@@ -235,7 +235,7 @@ test("two teams, laptop teacher, live projector, hints, reload, grading and earl
   await expect(button(phone, "Check answer")).toBeDisabled();
   await phone.locator("#answer").fill("ZZZZ");
   await button(phone, "Check answer").click();
-  await expect(phone.getByRole("alert")).toContainText("didn’t match");
+  await expect(phone.getByRole("alert")).toContainText("Not quite");
   await phone.reload();
   await expect(phone.locator(".incomingMorse")).toBeVisible();
   expect(await readPuzzle(phone, 0)).toEqual(original);
@@ -304,7 +304,7 @@ test("two teams, laptop teacher, live projector, hints, reload, grading and earl
       await expect(button(phone, "Check signal")).toBeDisabled();
       await fillPuzzle(phone, 1, turned + "/" + (out[0] === "0" ? "1" : "0") + out.slice(1));
       await button(phone, "Check signal").click();
-      await expect(phone.getByRole("alert")).toContainText("didn’t match");
+      await expect(phone.getByRole("alert")).toContainText("Not quite");
       await expect(phone.locator(".badge")).toHaveText("10 pts");
       await expect(phone.locator(".reportWord")).toHaveCount(0);
     }
@@ -312,7 +312,7 @@ test("two teams, laptop teacher, live projector, hints, reload, grading and earl
       await expect(phone.locator(".badge")).toHaveText("20 pts");
       await button(phone, "Hint (−2 pts)").click();
       await expect(phone.getByRole("dialog")).toContainText(
-        "This costs 2 points. You get one hint per puzzle.",
+        "A hint costs 2 points, and you only get one per puzzle.",
       );
       await phone.keyboard.press("Escape");
       await expect(phone.locator(".badge")).toHaveText("20 pts");
@@ -363,7 +363,7 @@ test("two teams, laptop teacher, live projector, hints, reload, grading and earl
       await expect(button(phone, "Send request")).toBeDisabled();
       await phone.locator("#answer").fill("ZZZZ");
       await button(phone, "Send request").click();
-      await expect(phone.getByRole("alert")).toContainText("didn’t match");
+      await expect(phone.getByRole("alert")).toContainText("Not quite");
       await expect(phone.locator(".recovered")).toHaveCount(0);
     }
     const answer = await fillPuzzle(phone, i);
@@ -390,7 +390,7 @@ test("two teams, laptop teacher, live projector, hints, reload, grading and earl
     if (i === 5) await phone.locator("#answer").fill(answer.toLowerCase().split("").join(" "));
     await button(phone, submitLabel(i)).click();
   }
-  await expect(phone.getByRole("heading", { name: "Data recovered!" })).toBeVisible();
+  await expect(phone.getByRole("heading", { name: "You got the photo!" })).toBeVisible();
   await expect(phone.locator("#knowledge")).toHaveCount(0);
   await expect(phone.locator(".recovered")).toContainText(filename + ".RAW");
   await expect
@@ -410,7 +410,7 @@ test("two teams, laptop teacher, live projector, hints, reload, grading and earl
   await button(page, "End session").click();
   await button(page, "End now").click();
   await expect(project.getByText("Final standings")).toBeVisible();
-  await expect(tablet.getByRole("heading", { name: "Session closed" })).toBeVisible({
+  await expect(tablet.getByRole("heading", { name: "The session is over" })).toBeVisible({
     timeout: 8000,
   });
   await button(tablet, "Back to join screen").click();

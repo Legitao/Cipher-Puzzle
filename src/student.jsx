@@ -63,7 +63,7 @@ function Join({ room, session }) {
       <section className="paper join">
         <span className="tape" aria-hidden />
         <h2>Join a session</h2>
-        <p>Use the codes from your teacher to join.</p>
+        <p>Enter the codes your teacher gave you, then pick a team name.</p>
         <form onSubmit={submit}>
           <label>
             Session code
@@ -134,11 +134,8 @@ function Waiting({ data }) {
           Session {data.code}
         </span>
         <h1>You're in, {data.name}!</h1>
-        <p>
-          Waiting for your teacher to start the clock. Your first puzzle will open automatically.
-        </p>
+        <p>Your first puzzle will open as soon as your teacher starts the clock.</p>
         {data.mission && <Briefing radio={data.radio} letters={data.letters} />}
-        <Info />
         <div className="rules">
           <h2>How to play</h2>
           <ul>
@@ -146,19 +143,25 @@ function Waiting({ data }) {
               Solve each puzzle to unlock the next.{" "}
               {data.mission ? "Take turns entering answers." : "Enter four digits without spaces."}
             </li>
-            <li>Earn 10 points per puzzle. One optional hint per puzzle costs 2 points.</li>
-            <li>Three wrong answers trigger a 5-second pause. Faster finishes break ties.</li>
+            <li>
+              Each puzzle is worth 10 points. You can use one hint per puzzle, but it costs 2
+              points.
+            </li>
+            <li>
+              After three wrong answers in a row, you’ll have to wait 5 seconds. If teams tie, the
+              faster one wins.
+            </li>
             <li>
               {data.mission
-                ? "Each puzzle includes a free explanation and example."
+                ? "Every puzzle comes with a free explanation and an example."
                 : "Use the cipher guide."}{" "}
-              You can use scratch paper. No online searches.
+              You can use scratch paper, but don’t search online.
             </li>
           </ul>
         </div>
         <button className="secondary" onClick={() => document.getElementById("guide").showModal()}>
           <BookOpen />
-          Review {data.mission ? "CS guide" : "cipher guide"}
+          Look over the {data.mission ? "CS guide" : "cipher guide"}
         </button>
       </section>
     </main>
@@ -187,9 +190,9 @@ function Results({ data, session }) {
         <h1>
           {data.finished
             ? data.mission
-              ? "Data recovered!"
+              ? "You got the photo!"
               : "Challenge complete!"
-            : "Session closed"}
+            : "The session is over"}
         </h1>
         <p>
           {data.name} · Session {data.code}
@@ -202,7 +205,7 @@ function Results({ data, session }) {
           {data.finished && " · Finished in " + clock(data.finished - data.started)}
         </p>
         {data.recovered && <Recovered name={data.recovered} radio={data.radio || data.letters} />}
-        <p>Your score is saved on the teacher dashboard.</p>
+        <p>Your teacher can see your score.</p>
         <ErrorText error={error} />
         <button className="primary" disabled={session.busy} onClick={leave}>
           Back to join screen
@@ -229,9 +232,9 @@ function Challenge({ data, session, time }) {
     try {
       const result = await session.mutate(path, { revision: data.revision, answer });
       if (result?.correct === false) {
-        setMessage({ error: "That answer didn’t match. Try again." });
+        setMessage({ error: "Not quite. Check your work and try again." });
       } else if (result?.correct) {
-        setMessage({ ok: "Correct! Pass control to a teammate." });
+        setMessage({ ok: "Correct! Let a teammate enter the next answer." });
       }
       return result?.correct;
     } catch (e) {
@@ -305,7 +308,7 @@ function Challenge({ data, session, time }) {
           <p>
             {puzzle.kind === "memory"
               ? "Spend 2 points to see how to calculate bits per pixel from the number of grey levels."
-              : "This costs 2 points. You get one hint per puzzle."}
+              : "A hint costs 2 points, and you only get one per puzzle."}
           </p>
           <button className="primary wide" onClick={() => act("hint")}>
             Reveal hint
@@ -347,7 +350,7 @@ function StudentView({ session, time, room }) {
           <div>
             <ErrorText error={issue} />
             <button className="secondary" onClick={refresh}>
-              Retry
+              Try again
             </button>
           </div>
         ) : (

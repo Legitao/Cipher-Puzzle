@@ -140,7 +140,7 @@ function Tickets({ data, act, busy }) {
                   <div>
                     Team code <b>{t.ticket}</b>
                   </div>
-                  <small>Use one device. Keep this card private.</small>
+                  <small>Share one device. Keep this code to yourselves.</small>
                 </div>
               ))}
           </div>
@@ -467,7 +467,7 @@ export function Teacher({ room, project, preview }) {
                   {waiting && (
                     <>
                       <p>
-                        Scan to join. Use your private team code.
+                        Scan to join, then enter your team code.
                         <br />6 puzzles · 10 minutes · 4–5 per team
                       </p>
                       {start}

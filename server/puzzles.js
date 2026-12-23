@@ -52,11 +52,11 @@ function callSign(station) {
     title: "Identify the station",
     data: { signals },
     hint:
-      "The first group, " +
+      "The first pattern, " +
       marks(signals[0]) +
       ", is " +
       station[0] +
-      ". Compare the next group with the chart. Check both the order and the number of marks.",
+      ". Now find the next pattern in the chart. Check the number of dots and dashes, and their order.",
     answer: station,
   };
 }
@@ -126,11 +126,11 @@ function signalFactory() {
         rotated +
         ". The first 1 in the mask is in column " +
         (first + 1) +
-        ", so flip " +
+        ", so change the " +
         rotated[first] +
-        " to " +
+        " there to a " +
         bitRow(result)[first] +
-        " there.",
+        ".",
       answer: rotated + "/" + bitRow(result),
     };
   };
@@ -143,9 +143,9 @@ function scramble(report) {
     title: "Scramble the report",
     data: { report },
     hint:
-      "The top rail takes the first, third and fifth letters. That gives " +
+      "The top rail gets the first, third and fifth letters, which gives you " +
       top +
-      ". Add the second and fourth letters after it.",
+      ". Now add the second and fourth letters.",
     answer: top + bottom,
   };
 }
@@ -159,13 +159,13 @@ function reply(station, shift) {
     hint:
       "Start at " +
       station[0] +
-      ". Count " +
+      " and count " +
       shift +
-      " steps forward to reach " +
+      " steps forward to get " +
       answer[0] +
-      ". Now start at " +
+      ". Now do the same with " +
       station[1] +
-      " and use the same shift. The step after Z is A.",
+      ". Remember, A comes after Z.",
     answer,
   };
 }
@@ -211,13 +211,13 @@ function flight(code) {
     title: "Guide the relay drone",
     data: { grid: grid.join(""), facing, commands },
     hint:
-      "Start at the arrow facing " +
+      "The drone starts out facing " +
       facing.toLowerCase() +
       ". The first command, " +
       commands[0] +
-      ", takes you to " +
+      ", takes it to " +
       code[0] +
-      ". Keep facing the way you just moved for the next command.",
+      ". For the next command, remember that it’s still facing the way it just moved.",
     answer: code,
   };
 }
@@ -234,7 +234,7 @@ function requestPhoto(image, shift) {
       image +
       " becomes " +
       shifted +
-      ". Send its first and third letters together, then its second and fourth letters.",
+      ". Now write its first and third letters, then its second and fourth.",
     answer: top + bottom,
   };
 }

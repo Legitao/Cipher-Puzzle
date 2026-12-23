@@ -7,7 +7,6 @@ export const letterControls = {
   morse: {
     label: "Station call sign",
     placeholder: "Four letters",
-    format: "Read the groups from left to right.",
   },
   vote: {
     label: "Original word",
@@ -17,12 +16,11 @@ export const letterControls = {
   rail: {
     label: "Scrambled report",
     placeholder: "Five letters",
-    format: "Enter the top rail followed by the bottom rail.",
+    format: "Enter the top row first, then the bottom row.",
   },
   request: {
     label: "Coded photo request",
     placeholder: "Four letters",
-    format: "Enter the letters after both steps.",
   },
 };
 
@@ -181,8 +179,8 @@ export function LetterQuestion({ kind, data, knowledge, path, onChange }) {
       return (
         <>
           <p>
-            Send the field report to the weather team using the two-rail fence cipher. What five
-            letters will you send?
+            The weather team needs this field report. Scramble it with the two-rail fence cipher.
+            What five letters will you send?
           </p>
           {knowledge}
           <div className="dataCard">
@@ -202,8 +200,8 @@ export function LetterQuestion({ kind, data, knowledge, path, onChange }) {
       return (
         <>
           <p>
-            A drone can relay the signal through the storm. Follow its commands in order. Select
-            each square it lands on, starting with the first move.
+            A drone can pass your signal through the storm. Follow the commands in order and select
+            each square the drone lands on.
           </p>
           {knowledge}
           <Drone {...data} path={path} onChange={onChange} />
@@ -213,8 +211,8 @@ export function LetterQuestion({ kind, data, knowledge, path, onChange }) {
       return (
         <>
           <p>
-            Request the storm photo. Apply the Caesar shift to the photo ID, then put the shifted
-            letters through the two-rail fence cipher.
+            It’s time to ask for the storm photo! Use the Caesar shift on the photo ID, then
+            scramble the result with the two-rail fence cipher.
           </p>
           {knowledge}
           <div className="signalPair">

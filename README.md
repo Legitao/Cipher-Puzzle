@@ -2,7 +2,7 @@
 
 A research balloon has one last chance to send a storm photograph. In this English activity for grades 10–11, teams repair a radio signal, steer a relay drone and send a coded request for the image. Students manipulate bits directly in puzzle 2. The other five answers use letters. Teams of four or five share a laptop, tablet or phone. A teacher starts a 10-minute round and can project the countdown and standings.
 
-[Student entry](docs/Join.png) · [Puzzle](docs/Puzzle.png) · [Helpful Knowledge](docs/Knowledge.png) · [Teacher dashboard](docs/Teacher.png) · [Teacher preview](docs/Preview.png) · [Projector standings](docs/Projector.png)
+[Student entry](docs/Join.png) · [Puzzle](docs/Puzzle.png) · [How it works](docs/Knowledge.png) · [Teacher dashboard](docs/Teacher.png) · [Teacher preview](docs/Preview.png) · [Projector standings](docs/Projector.png)
 
 Share the [student link](https://codebreaker-challenge.zhutaosx.workers.dev/) with teams. This repository contains the puzzle generators, answer checks and worked examples. Each session creates fresh puzzles on the server. Anyone who reads the source can learn the methods, so remind teams to use only the help in the app during the round.
 
@@ -13,7 +13,7 @@ The teacher key, team records and scores stay outside Git. The screenshots and t
 Open [Puzzle preview](https://codebreaker-challenge.zhutaosx.workers.dev/#teacher/preview) or select **Preview puzzles** on the teacher dashboard. Sign in with the usual teacher key. No class needs to be open.
 
 - Choose any of the six numbers to jump to that puzzle. You can also use **Previous** and **Next puzzle**.
-- Each question includes **Helpful Knowledge** directly below the prompt. This explanation and example are always visible, just as they are for students.
+- Each question includes **How it works** directly below the prompt. This explanation and example are always visible, just as they are for students.
 - Try the student controls, check an answer, or use **Show hint** and **Show solution**. The worked solution applies to your current sample.
 - Draft answers stay in the tab while you switch puzzles. **New sample** replaces the whole set. Refreshing the page or leaving preview clears the sample.
 - **Back to dashboard** returns to your class. Preview does not create a room, use a team code, start or stop a timer, or record student scores. An already running class keeps its original deadline. Keep the projector on the separate **Projector** tab when you are viewing solutions.
@@ -51,7 +51,7 @@ The local server is loopback-only. A QR generated during a local rehearsal point
 
 Before the round, students can review the **CS guide** on the join screen or in the lobby.
 
-During the round, students see the question first, followed by **Helpful Knowledge** and the puzzle data. Each explanation introduces the terms students need and shows a small example using separate data. It costs no points. Students can still request one optional hint for 2 points per puzzle.
+During the round, students see the question first, followed by **How it works** and the puzzle data. Each explanation introduces the terms students need and shows a small example using separate data. It costs no points. Students can still request one optional hint for 2 points per puzzle.
 
 Students may use scratch paper throughout. No online searches. Rotate reading, decoding, checking and typing roles after each solve. A fifth team member can record the steps or keep time.
 

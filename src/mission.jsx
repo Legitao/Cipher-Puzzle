@@ -15,9 +15,9 @@ export function Briefing({ radio, letters }) {
       <h2>The Last Transmission</h2>
       {letters ? (
         <p>
-          A research balloon has photographed a storm. Your team has ten minutes to identify the
-          station, receive the field report and guide a relay drone. Send the final coded request to
-          receive the photo.
+          A research balloon has taken a photo of a storm, and your team has ten minutes to get it.
+          Find out which station is calling, fix the radio signal and guide a drone through the
+          storm. Then send one last coded message to ask for the photo.
         </p>
       ) : radio ? (
         <p>
@@ -624,7 +624,7 @@ export function PuzzleForm({
   const label = ended
     ? "Time’s up"
     : seconds
-      ? "Retry in " + seconds + "s"
+      ? "Try again in " + seconds + "s"
       : kind === "uplink" || kind === "request"
         ? "Send request"
         : kind === "drone"

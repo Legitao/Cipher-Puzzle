@@ -74,9 +74,9 @@ export const letterTopics = {
     body: (
       <>
         <p>
-          In Morse code, a short signal is a <strong>dot</strong> and a long signal is a{" "}
-          <strong>dash</strong>. Each box holds one letter. Match the whole pattern in each box to
-          the chart.
+          Morse code spells out letters with short signals called <strong>dots</strong> and long
+          signals called <strong>dashes</strong>. In this puzzle, each box is one letter. Find the
+          matching pattern in the chart.
         </p>
         <Example>
           <Signal value="..." /> is S and <Signal value="---" /> is O, so{" "}
@@ -91,17 +91,18 @@ export const letterTopics = {
     body: (
       <>
         <p>
-          A <strong>bit</strong> is a 0 or a 1. To rotate two places <strong>left</strong>, move the
-          first pair of bits to the end. To rotate <strong>right</strong>, move the last pair to the
-          front. Keep the pair in order.
+          A <strong>bit</strong> is a 0 or a 1. To rotate <strong>left</strong> by two, move the
+          first two bits to the end. To rotate <strong>right</strong> by two, move the last two bits
+          to the front. Keep those two bits in the same order.
         </p>
         <p>
-          An <strong>XOR mask</strong> tells you what to do in each column of the rotated row. A{" "}
-          <strong>0</strong> means copy the bit. A <strong>1</strong> means flip it (0 ↔ 1).
+          Next, use the <strong>XOR mask</strong> on the rotated row, one column at a time. If the
+          mask has a <strong>0</strong>, keep the bit. If it has a <strong>1</strong>, change 0 to 1
+          or 1 to 0.
         </p>
         <Example>
-          Rotate <code>1001</code> left by two to get <code>0110</code>. Mask <code>0101</code>{" "}
-          flips the second and fourth bits, giving <strong>0011</strong>.
+          Rotating <code>1001</code> left by two gives <code>0110</code>. The mask <code>0101</code>{" "}
+          then flips the second and fourth bits, so you get <strong>0011</strong>.
         </Example>
       </>
     ),
@@ -127,14 +128,14 @@ export const letterTopics = {
     body: (
       <>
         <p>
-          A rail is a row. Put the first letter on top, the next on the bottom, then keep
-          alternating. Read the <strong>top row</strong> from left to right, then the{" "}
-          <strong>bottom row</strong>.
+          A “rail” is just a row. Write the first letter on the top row and the second on the bottom
+          row, then keep switching back and forth. When you’re done, read across the{" "}
+          <strong>top row</strong>, then the <strong>bottom row</strong>.
         </p>
         <RailDemo />
         <Example>
-          <code>RADIO</code> gives <code>RDO</code> on top and <code>AI</code> below. Join them to
-          get <strong>RDOAI</strong>.
+          <code>RADIO</code> splits into <code>RDO</code> on top and <code>AI</code> on the bottom.
+          Put them together to get <strong>RDOAI</strong>.
         </Example>
       </>
     ),
@@ -145,12 +146,13 @@ export const letterTopics = {
     body: (
       <>
         <p>
-          Start facing the way the arrow points. <strong>Ahead</strong> means move one square. For{" "}
-          <strong>Left</strong> or <strong>Right</strong>, turn a quarter turn from the drone’s
-          point of view, then move one square. Keep facing the way you moved.
+          The drone starts out facing the way the arrow points. <strong>Ahead</strong> means move
+          forward one square. <strong>Left</strong> or <strong>Right</strong> means make a quarter
+          turn that way, then move forward one square. Turn from the drone’s point of view, not
+          yours. It stays facing that way for the next command.
         </p>
         <Example>
-          If the drone faces <strong>down ↓</strong>, its left is the{" "}
+          If the drone is facing <strong>down ↓</strong>, a left turn points it toward the{" "}
           <strong>right side of the map →</strong>.
         </Example>
       </>
@@ -161,15 +163,15 @@ export const letterTopics = {
     body: (
       <>
         <ol className="radioSteps">
-          <li>Shift each letter forward by the key. Continue at A after Z.</li>
+          <li>Shift each letter forward by the key. After Z, go back to A.</li>
           <li>
-            Use the <strong>shifted</strong> letters for the two rails. Take the first and third,
-            then the second and fourth.
+            Put the <strong>shifted</strong> letters on two rails. Write down the first and third
+            letters, then the second and fourth.
           </li>
         </ol>
         <Example>
-          With a key of +2, <code>LAMP</code> shifts to <code>NCOR</code>. Join <code>NO</code> and{" "}
-          <code>CR</code> to send <strong>NOCR</strong>.
+          With a key of +2, <code>LAMP</code> becomes <code>NCOR</code>. The rails are{" "}
+          <code>NO</code> and <code>CR</code>, so you send <strong>NOCR</strong>.
         </Example>
       </>
     ),

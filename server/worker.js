@@ -183,7 +183,7 @@ async function handle(request, env) {
     const name = typeof input.name === "string" ? input.name.trim().replace(/\s+/g, " ") : "";
     check(
       /^[\p{L}\p{N}][\p{L}\p{M}\p{N} &'’._-]{0,23}$/u.test(name),
-      "Use a team name of 1–24 characters, starting with a letter or number.",
+      "Team names can be up to 24 characters long and must start with a letter or number.",
     );
     const room = String(input.code || "")
       .trim()
@@ -206,7 +206,7 @@ async function handle(request, env) {
     );
     if (!result.meta.changes) {
       await invalid(
-        "Could not join. Check both codes and use a unique team name. Ask your teacher if the code was already used.",
+        "We couldn’t add you to the session. Check both codes. If another team has the same name, pick a new one. If your code has already been used, ask your teacher for help.",
       );
     }
     return respond({ ok: true }, cookie(url, "team", token));
@@ -323,13 +323,17 @@ async function handle(request, env) {
     );
   const row = await load();
   if (path === "/api/team") return row ? studentView(row) : {};
-  check(row, "Your code has changed. Ask your teacher for a new one.", 401);
+  check(row, "Your team code no longer works. Ask your teacher for a new one.", 401);
   if (path === "/api/leave") {
     check(session(row).phase === "closed" || row.finished, "Finish the session first.", 409);
     return respond({ ok: true }, cookie(url, "team", ""));
   }
   check(path === "/api/hint" || path === "/api/answer", "Unknown action.", 404);
-  check(session(row).phase === "running" && !row.finished, "This challenge is not active.", 409);
+  check(
+    session(row).phase === "running" && !row.finished,
+    "This session isn’t running right now.",
+    409,
+  );
   check(input.revision === row.revision, "Your team has already updated this puzzle.", 409);
   const solving = path === "/api/answer";
   let update, correct;
@@ -339,8 +343,8 @@ async function handle(request, env) {
   } else {
     const current = JSON.parse(row.puzzles)[row.solved];
     const answer = normalize(current.kind, input.answer);
-    check(answer !== null, "Check the answer format and complete all fields.");
-    check(row.blocked <= row.time, "Wait for the cooldown to finish.", 429);
+    check(answer !== null, "Something is missing or in the wrong format. Check your answer.");
+    check(row.blocked <= row.time, "Wait a few seconds before you try again.", 429);
     correct = answer === current.answer;
     update = correct
       ? `solved=solved+1, misses=0, blocked=0, finished=CASE WHEN solved=5 THEN ${now} END`
@@ -354,9 +358,13 @@ async function handle(request, env) {
     auth,
     row.revision,
   );
-  check(result.meta.changes, "Session or puzzle changed. Updating your progress.", 409);
+  check(
+    result.meta.changes,
+    "The session or puzzle has changed. We’re updating your progress.",
+    409,
+  );
   const fresh = await load();
-  check(fresh, "Your code has changed.", 401);
+  check(fresh, "Your team code no longer works. Ask your teacher for a new one.", 401);
   return { ...studentView(fresh), correct };
 }
 
@@ -377,7 +385,9 @@ export default {
           }),
         );
       response = Response.json(
-        { error: known ? error.message : "Could not save or load the session. Please retry." },
+        {
+          error: known ? error.message : "We couldn’t save or load the session. Please try again.",
+        },
         { status: known ? error.status : 500 },
       );
     }

@@ -104,12 +104,13 @@ export const radioTopics = {
     body: (
       <>
         <p>
-          To encrypt a word, move each letter forward by the same number of steps. This number is
-          the <strong>key</strong>. The starting letter counts as zero. After Z, continue at A.
+          To encrypt a word (put it in code), move every letter forward in the alphabet by the same
+          number of steps. That number is the <strong>key</strong>. Don’t count the letter you start
+          on. After Z, go back to A.
         </p>
         <Alphabet />
         <Example>
-          With a key of +3, X moves through Y and Z to A. <code>BOX</code> becomes{" "}
+          With a key of +3, X moves to Y, then Z, then A. <code>BOX</code> becomes{" "}
           <strong>ERA</strong>.
         </Example>
       </>

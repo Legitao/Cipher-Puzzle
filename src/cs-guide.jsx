@@ -272,7 +272,7 @@ export function KnowledgePanel({ kind, preview }) {
         <Heading id="knowledgeTopic">{title}</Heading>
         <span>
           <BookOpen aria-hidden="true" />
-          Helpful Knowledge
+          How it works
         </span>
       </div>
       {letterTopics[kind] ? (

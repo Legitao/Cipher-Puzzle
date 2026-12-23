@@ -29,7 +29,6 @@ export const radioControls = {
   shift: {
     label: "Coded reply",
     placeholder: "Four letters",
-    format: "Enter the four shifted letters.",
   },
   uplink: {
     label: "Four hex bytes",
@@ -123,7 +122,8 @@ export function SignalRepair({ bits, mask, direction, knowledge, value, onChange
   return (
     <>
       <p>
-        Restore the balloon’s radio link to receive the field report. Set both rows of switches.
+        Fix the balloon’s signal so its field report can get through. Set row 1 to the rotated
+        signal and row 2 to the corrected signal.
       </p>
       {knowledge}
       <div className="switchBoard signalWorkbench">
@@ -177,7 +177,7 @@ export function SignalRepair({ bits, mask, direction, knowledge, value, onChange
           description={(i) => "Rotated bit " + rotated[i] + ", mask " + mask[i]}
         />
         <div className="signalFooter">
-          <small>Tap a switch to change 0 ↔ 1.</small>
+          <small>Tap a switch to flip it.</small>
           <button
             type="button"
             className="link"
@@ -288,8 +288,8 @@ export function RadioQuestion({ kind, data, knowledge, value, onChange }) {
       return (
         <>
           <p>
-            Reply to the station by encrypting its call sign with the Caesar key below. What four
-            letters will you send?
+            Reply to the station by sending back its call sign in code. Shift each letter forward by
+            the number below. What four letters will you send?
           </p>
           {knowledge}
           <div className="signalPair">
