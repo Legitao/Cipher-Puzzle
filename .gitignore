@@ -1,0 +1,25 @@
+# Private settings and classroom data
+.dev.vars*
+.env*
+*teacher-key*.txt
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.db
+*.db-*
+.cloudflare/
+.wrangler/
+
+# Builds, tests and dependencies
+node_modules/
+dist/
+test-results/
+playwright-report/
+coverage/
+*.log
+
+# Local exports and retired handouts
+*.zip
+*.bundle
+/docs/*-guide.pdf
+.DS_Store

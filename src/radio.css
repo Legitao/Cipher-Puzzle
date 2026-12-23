@@ -1,0 +1,543 @@
+/* The same worked examples appear on the puzzle cards and the teacher handout. */
+.cs-reference .radioAscii,
+.hexKey,
+.weightKey,
+.letterStrip {
+  display: grid;
+  border-radius: 9px;
+  border: 1px solid #ced5ea;
+  background: #ced5ea;
+  overflow: hidden;
+  gap: 1px;
+  font-variant-numeric: tabular-nums;
+}
+.radioAscii,
+.letterStrip {
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+}
+.radioAscii div,
+.hexKey span,
+.weightKey b,
+.letterStrip b {
+  text-align: center;
+  background: white;
+  padding: 5px 0;
+  color: #191a1d;
+}
+.radioAscii div {
+  display: grid;
+  gap: 1px;
+}
+.radioAscii b,
+.hexKey b,
+.letterStrip b {
+  color: #1d3785;
+  font-size: 15px;
+  font-weight: 800;
+}
+.radioAscii code {
+  font-size: 14px;
+}
+.letterStrip b {
+  padding: 4px 0;
+}
+.hexKey {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.weightKey {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+.hexKey span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.knowledgePanel :is(.radioAscii, .hexKey, .letterStrip, .maskKey) {
+  margin-top: 11px;
+}
+.maskKey {
+  display: flex;
+  gap: 8px;
+}
+.maskKey span {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  justify-content: center;
+  gap: 7px;
+  font-weight: 650;
+  font-size: 14px;
+  color: #253056;
+  background: white;
+  border: 1px solid #d6dbf1;
+  border-radius: 8px;
+  padding: 5px;
+}
+.maskKey b {
+  font:
+    700 15px ui-monospace,
+    Consolas,
+    monospace;
+  border-radius: 5px;
+  background: #e6eafe;
+  padding: 4px 7px;
+}
+.maskKey span + span b,
+.maskBits .flip {
+  color: #482f00;
+  background: #ffe88a;
+}
+.radioSteps {
+  padding-left: 21px;
+  margin: 9px 0 0;
+}
+.challenge .radioSteps li {
+  font-size: 15px;
+  color: #363d50;
+}
+.radioSteps li + li {
+  margin-top: 4px;
+}
+.radioSteps li::marker {
+  color: #1d3785;
+  font-weight: 800;
+}
+.radioGuide h3 {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.radioGuide h3 span {
+  display: inline-grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  flex-shrink: 0;
+  background: var(--sun);
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  font:
+    750 14px "DM Sans",
+    sans-serif;
+  color: var(--ink);
+}
+.dataCard,
+.pairBox {
+  background: #faf9f4;
+  padding: 15px 17px;
+  border: 1px solid #dfdfd6;
+  border-radius: 12px;
+}
+.dataTitle {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 15px;
+  text-align: left;
+}
+.dataTitle svg {
+  color: #1d3785;
+}
+.readout,
+.bitLine {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 0.2fr) repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.readout > :nth-child(5),
+.bitLine > :nth-child(5) {
+  grid-column: 6;
+}
+.readout,
+.byteTiles {
+  margin-top: 11px;
+}
+.readout > div {
+  text-align: center;
+}
+.readout code,
+.bitLine code,
+.bitLine button,
+.byteTiles code {
+  display: grid;
+  place-items: center;
+  font:
+    700 22px ui-monospace,
+    Consolas,
+    monospace;
+  min-height: 42px;
+  border: 1px solid #d5d5cc;
+  border-radius: 8px;
+  background: white;
+  color: #393c43;
+}
+.readout .on code {
+  color: #142f78;
+  background: #e6eafe;
+  border-color: #a8b9ef;
+}
+.readout span {
+  display: block;
+  font-size: 14px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: #4f5159;
+  margin-top: 5px;
+}
+.readout .on span {
+  color: #1d3785;
+  font-weight: 800;
+}
+.byteTiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.byteTiles code,
+.pairBox code {
+  font-size: 23px;
+  letter-spacing: 0.09em;
+  font-weight: 700;
+  color: #1d3785;
+}
+.byteTiles code {
+  padding: 8px 0;
+}
+.signalPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.pairBox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.pairBox code {
+  line-height: 1.3;
+}
+.fixedRows {
+  background: #faf9f4;
+  border-radius: 12px;
+  padding: 12px 0;
+  border-block: 1px solid #e0e0d7;
+}
+.switchBoard strong {
+  font-size: 15px;
+}
+.fixedRows strong {
+  display: block;
+  padding-left: 6px;
+  margin-bottom: 5px;
+}
+.maskBits {
+  margin-top: 10px;
+}
+.bitLine code {
+  min-height: 35px;
+  font-size: 18px;
+}
+.maskBits .flip {
+  background: #ffe88a;
+  border-color: #d8ae34;
+  color: #422905;
+}
+.switchHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 6px 0;
+}
+.switchHeading .link {
+  font-size: 14px;
+  gap: 5px;
+}
+.switchHeading .link svg {
+  width: 16px;
+  height: 16px;
+}
+.bitLine button {
+  border: 1.6px solid var(--ink);
+  background: white;
+  color: var(--ink);
+  min-width: 0;
+  min-height: 48px;
+  box-shadow: 1px 2px 0 var(--ink);
+}
+.bitLine button[aria-pressed="true"] {
+  background: #294dac;
+  color: white;
+}
+.bitLine button:active {
+  transform: translate(1px, 2px);
+  box-shadow: none;
+}
+.switchBoard small,
+.answerFormat {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  color: #50535a;
+}
+.switchBoard small {
+  margin-top: 14px;
+}
+:is(.task-channel, .task-station, .task-shift, .task-uplink) input#answer {
+  text-transform: uppercase;
+  font:
+    700 19px ui-monospace,
+    Consolas,
+    monospace;
+  letter-spacing: 0.045em;
+}
+:is(.task-channel, .task-station, .task-shift, .task-uplink) input#answer::placeholder {
+  font:
+    600 17px "DM Sans",
+    sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+}
+@media (max-width: 680px) {
+  .dataCard,
+  .pairBox {
+    padding: 12px;
+  }
+  .pairBox {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+  }
+  .dataTitle {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .dataTitle svg {
+    width: 17px;
+    height: 17px;
+  }
+  .signalPair {
+    gap: 9px;
+  }
+  .radioAscii code {
+    font-size: clamp(12px, 3.25vw, 14px);
+  }
+  .radioAscii b,
+  .letterStrip b {
+    font-size: 14px;
+  }
+  .readout,
+  .bitLine {
+    gap: 4px;
+  }
+  .readout code {
+    font-size: 19px;
+    min-height: 36px;
+  }
+  .readout span {
+    font-size: 13px;
+  }
+  .hexKey span {
+    flex-direction: column;
+    gap: 0;
+    font-size: 13px;
+    padding: 2px 0;
+  }
+  .hexKey b {
+    font-size: 14px;
+  }
+  .maskKey span {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .answerFormat,
+  .switchBoard small {
+    font-size: 13px;
+  }
+}
+@media (max-width: 380px) {
+  .radioAscii b,
+  .letterStrip b {
+    font-size: 13px;
+  }
+  .pairBox {
+    padding: 10px;
+  }
+  .readout,
+  .bitLine {
+    gap: 3px;
+  }
+  .readout span {
+    font-size: 12px;
+  }
+  .readout code {
+    border-radius: 6px;
+  }
+  .maskKey span {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .maskKey b {
+    padding: 3px 5px;
+  }
+  .weightKey b {
+    font-size: 13px;
+  }
+}
+@media print {
+  #guide .radioGuide h3 {
+    margin: 12px 0 5px;
+    font-size: 12.5pt;
+  }
+  #guide .radioGuide h3 span {
+    height: 21px;
+    width: 21px;
+    font-size: 12px;
+  }
+  #guide .radioGuide :is(.radioAscii, .hexKey, .weightKey, .letterStrip, .maskKey, .radioSteps) {
+    margin-block: 6px;
+  }
+  #guide
+    .radioGuide
+    :is(.hexKey span, .maskKey span, .weightKey b, .letterStrip b, .radioAscii div) {
+    padding: 3px 0;
+    font-size: 10pt;
+  }
+  #guide .radioGuide .hexKey span {
+    flex-direction: row;
+    gap: 8px;
+  }
+  #guide .radioGuide .radioAscii div {
+    gap: 0;
+  }
+  #guide .radioGuide .radioSteps li + li {
+    margin-top: 1px;
+  }
+  #guide .radioGuide section {
+    break-inside: avoid;
+    print-color-adjust: exact;
+  }
+}
+/* Bit positions line up across both inputs and both sets of switches. */
+.signalWorkbench {
+  margin-top: 17px;
+}
+.signalHeading,
+.signalFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px 10px;
+  flex-wrap: wrap;
+}
+.signalHeading {
+  margin: 13px 0 7px;
+}
+.signalHeading strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.signalHeading strong b {
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--ink);
+  background: var(--sun);
+  border-radius: 50%;
+  width: 21px;
+  height: 21px;
+  font-size: 13px;
+}
+.signalHeading span {
+  font-size: 14px;
+  color: #535765;
+  font-weight: 650;
+}
+.signalHeading .rotateRule {
+  color: #17387c;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  gap: 5px;
+  background: #e6ecff;
+  border-radius: 7px;
+  font-weight: 750;
+}
+.signalHeading .rotateRule svg,
+.signalFooter button svg {
+  width: 17px;
+  height: 17px;
+}
+.signalWorkbench .bitLine code {
+  background: #faf9f4;
+  color: #383a43;
+  min-height: 37px;
+}
+.signalWorkbench .bitLine .wrapBits {
+  border-color: #a5b8ef;
+  background: #e6ecff;
+  color: #17387c;
+}
+.signalWorkbench .bitLine .flip {
+  background: #ffea95;
+  border-color: #dbad34;
+  color: #452c03;
+}
+.signalWorkbench .maskHeading {
+  border-top: 1px solid var(--rule);
+  margin-top: 17px;
+  padding-top: 13px;
+}
+.signalWorkbench .maskBits {
+  margin: 0;
+}
+.signalWorkbench button:focus-visible {
+  outline-offset: 2px;
+  z-index: 1;
+}
+.signalFooter {
+  margin-top: 9px;
+}
+.signalFooter button.link {
+  font-size: 14px;
+  min-height: 36px;
+  gap: 5px;
+}
+.signalFooter small {
+  margin: 0;
+}
+@media (max-width: 410px) {
+  .signalHeading strong {
+    font-size: 14px;
+  }
+  .signalHeading span,
+  .signalFooter small {
+    font-size: 13px;
+  }
+  .signalHeading .rotateRule {
+    padding: 3px 6px;
+    gap: 3px;
+  }
+}
+@media (max-width: 360px) {
+  .signalHeading strong,
+  .signalFooter button.link {
+    font-size: 13px;
+  }
+  .signalHeading span,
+  .signalFooter small {
+    font-size: 12px;
+  }
+  .signalHeading,
+  .signalFooter {
+    column-gap: 5px;
+  }
+  .signalHeading .rotateRule svg,
+  .signalFooter button.link svg {
+    width: 14px;
+    height: 14px;
+  }
+}

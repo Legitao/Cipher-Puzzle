@@ -1,0 +1,1 @@
+CREATE TABLE attempts (bucket TEXT PRIMARY KEY, failures INTEGER NOT NULL, until_ms INTEGER NOT NULL);

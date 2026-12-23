@@ -1,0 +1,60 @@
+[
+  {
+    "kind": "morse",
+    "title": "Identify the station",
+    "data": {
+      "signals": ["-.-", "..", ".--", ".."]
+    },
+    "hint": "The first group, −•−, is K. Compare the next group with the chart. Check both the order and the number of marks.",
+    "answer": "KIWI"
+  },
+  {
+    "kind": "vote",
+    "title": "Repair the field report",
+    "data": {
+      "copies": ["IIDVE", "RIDGY", "RXEGE"]
+    },
+    "hint": "Read down the first column. You see I, R, R. Keep R because it appears twice. Repeat for each column.",
+    "answer": "RIDGE"
+  },
+  {
+    "kind": "rail",
+    "title": "Scramble the report",
+    "data": {
+      "report": "RIDGE"
+    },
+    "hint": "The top rail takes the first, third and fifth letters. That gives RDE. Add the second and fourth letters after it.",
+    "answer": "RDEIG"
+  },
+  {
+    "kind": "shift",
+    "title": "Send a coded reply",
+    "data": {
+      "station": "KIWI",
+      "shift": 4
+    },
+    "hint": "Start at K. Count 4 steps forward to reach O. Now start at I and use the same shift. The step after Z is A.",
+    "answer": "OMAM"
+  },
+  {
+    "kind": "drone",
+    "title": "Guide the relay drone",
+    "data": {
+      "grid": "SPZRLIAO@VNGMQBC",
+      "facing": "Right",
+      "commands": ["Ahead", "Ahead", "Left", "Right"]
+    },
+    "hint": "Start at the arrow facing right. The first command, Ahead, takes you to V. Keep facing the way you just moved for the next command.",
+    "answer": "VNAO"
+  },
+  {
+    "kind": "request",
+    "title": "Request the storm photo",
+    "data": {
+      "image": "BOLT",
+      "shift": 2
+    },
+    "hint": "After the Caesar shift, BOLT becomes DQNV. Send its first and third letters together, then its second and fourth letters.",
+    "answer": "DNQV"
+  }
+]

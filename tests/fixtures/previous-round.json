@@ -1,0 +1,156 @@
+[
+  {
+    "kind": "filename",
+    "title": "The corrupted filename",
+    "data": {
+      "packets": [
+        {
+          "sequence": 2,
+          "hex": "4C 54"
+        },
+        {
+          "sequence": 3,
+          "hex": "41"
+        },
+        {
+          "sequence": 1,
+          "hex": "44 45"
+        }
+      ]
+    },
+    "hint": "Start with packet 01. Its first byte is 44, which means D in ASCII. Read the other bytes in that packet, then continue with 02 and 03.",
+    "answer": "DELTA"
+  },
+  {
+    "kind": "flags",
+    "title": "Read the status register",
+    "data": {
+      "name": "DELTA",
+      "files": [
+        {
+          "id": "590",
+          "bits": "10101010"
+        },
+        {
+          "id": "271",
+          "bits": "10000001"
+        },
+        {
+          "id": "197",
+          "bits": "10111010"
+        },
+        {
+          "id": "347",
+          "bits": "11101100"
+        }
+      ]
+    },
+    "hint": "Look at the first four bits only. The first two must be 10 because the file must exist and be uncorrupted. Which values give high resolution and no previous upload?",
+    "answer": "590"
+  },
+  {
+    "kind": "memory",
+    "title": "How much memory?",
+    "data": {
+      "name": "DELTA",
+      "id": "590",
+      "width": 360,
+      "height": 240,
+      "levels": 8
+    },
+    "hint": "Each extra bit doubles the available shades. Start with 1 bit for 2 shades, then 2 bits for 4. Find the smallest number of bits b where 2ᵇ reaches 8. Multiply by the pixel count and divide by 8 for bytes.",
+    "answer": "32400"
+  },
+  {
+    "kind": "pixels",
+    "title": "Reconstruct the image",
+    "data": {
+      "rows": [
+        [
+          [3, 0],
+          [1, 1],
+          [3, 0]
+        ],
+        [
+          [3, 0],
+          [1, 1],
+          [3, 0]
+        ],
+        [
+          [3, 0],
+          [1, 1],
+          [3, 0]
+        ],
+        [
+          [3, 0],
+          [1, 1],
+          [3, 0]
+        ],
+        [
+          [1, 0],
+          [5, 1],
+          [1, 0]
+        ],
+        [
+          [2, 0],
+          [3, 1],
+          [2, 0]
+        ],
+        [
+          [3, 0],
+          [1, 1],
+          [3, 0]
+        ]
+      ]
+    },
+    "hint": "Row 1 expands to 0001000. Fill the 1s in black and leave the 0s white. Start counting from the left again for each new row.",
+    "answer": "0001000000100000010000001000011111000111000001000"
+  },
+  {
+    "kind": "link",
+    "title": "Choose a transmission method",
+    "data": {
+      "name": "DELTA",
+      "deadline": 24,
+      "bps": 7200,
+      "methods": [
+        {
+          "method": "RAW",
+          "seconds": 0,
+          "bytes": 32400,
+          "lossless": true
+        },
+        {
+          "method": "RLE",
+          "seconds": 3,
+          "bytes": 21600,
+          "lossless": true
+        },
+        {
+          "method": "ZIP",
+          "seconds": 11,
+          "bytes": 10800,
+          "lossless": true
+        },
+        {
+          "method": "JPEG",
+          "seconds": 3,
+          "bytes": 9000,
+          "lossless": false
+        }
+      ]
+    },
+    "hint": "Divide the link speed by 8 to get 900 bytes per second. Divide each lossless file size by this number, then add its processing time. Compare each total with the deadline.",
+    "answer": "ZIP-23"
+  },
+  {
+    "kind": "signal",
+    "title": "Check the signal",
+    "data": {
+      "method": "ZIP",
+      "readings": [40, 33, 46, 32, 54, 70, 62, 77]
+    },
+    "hint": "Start with level = 100. The first reading, 40, is smaller, so level becomes 40. Only change level when you see a smaller reading. Print it once at the end.",
+    "answer": "32"
+  }
+]

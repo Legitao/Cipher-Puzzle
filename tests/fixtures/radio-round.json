@@ -1,0 +1,59 @@
+[
+  {
+    "kind": "battery",
+    "title": "Read the battery gauge",
+    "data": {
+      "bits": "01010001"
+    },
+    "hint": "The first 1 is worth 64. Start your total at 64, then add the values under the other 1s. Skip every 0.",
+    "answer": "81"
+  },
+  {
+    "kind": "channel",
+    "title": "Tune the radio",
+    "data": {
+      "bits": "01011010"
+    },
+    "hint": "The left group 0101 adds up to 5, so your first hex digit is 5. Start again with 8, 4, 2, 1 for the right group.",
+    "answer": "5A"
+  },
+  {
+    "kind": "station",
+    "title": "Identify the station",
+    "data": {
+      "bytes": ["4C", "41", "52", "4B"]
+    },
+    "hint": "The first byte, 4C, is the letter L. Find 41 in the same table for the next letter. Keep the four letters in order.",
+    "answer": "LARK"
+  },
+  {
+    "kind": "shift",
+    "title": "Send a coded reply",
+    "data": {
+      "station": "LARK",
+      "shift": 2
+    },
+    "hint": "Start at L. Count 2 steps forward to reach N. Now start at A and use the same shift. The step after Z is A.",
+    "answer": "NCTM"
+  },
+  {
+    "kind": "mask",
+    "title": "Test the bit switches",
+    "data": {
+      "bits": "01011010",
+      "mask": "01001110"
+    },
+    "hint": "The first 1 in the mask is in column 2. Flip 1 to 0 there. There are three more 1s to find. Leave the other columns as they started.",
+    "answer": "00010100"
+  },
+  {
+    "kind": "uplink",
+    "title": "Request the storm photo",
+    "data": {
+      "image": "WEST",
+      "key": "0011"
+    },
+    "hint": "The binary key 0011 means +3. The first letter W moves to Z, so the first hex byte is 5A. Repeat for the other three letters.",
+    "answer": "5A485657"
+  }
+]

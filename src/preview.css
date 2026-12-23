@@ -1,0 +1,294 @@
+.previewIntro {
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+.previewIntro p {
+  margin-top: 9px;
+}
+.previewIntro .actions {
+  gap: 22px;
+}
+.previewLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  grid-template-areas: "puzzle tools";
+  gap: 32px;
+  align-items: start;
+}
+.previewChallenge {
+  grid-area: puzzle;
+  min-width: 0;
+  padding: 28px 36px 18px;
+}
+#previewTitle {
+  font-size: clamp(26px, 3vw, 34px);
+  margin: 12px 0 17px;
+  text-wrap: balance;
+  outline: none;
+}
+.previewChallenge .success {
+  margin: 16px 0 0;
+}
+.previewTools {
+  grid-area: tools;
+  position: sticky;
+  top: 24px;
+  min-width: 0;
+  padding: 30px 24px 24px;
+}
+.previewTools h2 {
+  font-size: 21px;
+}
+.attemptCount {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--muted);
+}
+.jump {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 18px 0 21px;
+  gap: 4px;
+}
+.jump button {
+  position: relative;
+  flex: none;
+  width: 40px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1.5px solid;
+  font-weight: 750;
+  display: grid;
+  place-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.jump button:hover {
+  background: #fff3bd;
+}
+.jump button[aria-current] {
+  background: var(--sun);
+  box-shadow: 1.5px 2.5px 0;
+}
+.jump .answered:not([aria-current]) {
+  background: #def8e4;
+}
+.jump button svg {
+  position: absolute;
+  bottom: -4px;
+  right: -3px;
+  background: #145834;
+  color: white;
+  stroke-width: 3px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  padding: 2px;
+}
+.reveal {
+  width: 100%;
+  min-height: 46px;
+}
+.worked {
+  margin-top: 19px;
+  padding-top: 17px;
+  border-top: 1.5px dashed #b6b7b6;
+  overflow-wrap: anywhere;
+}
+.worked h3 {
+  font-size: 21px;
+  color: #1d3785;
+  letter-spacing: -0.03em;
+}
+.worked p {
+  margin-top: 10px;
+  font-size: 15px;
+  color: #35373b;
+}
+.worked pre {
+  margin: 14px 0 0;
+  padding: 11px;
+  background: #f5f6ff;
+  font-size: 14px;
+  border: 1px solid #d6dbf1;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #182c66;
+}
+.gridSolution {
+  width: min(180px, 100%);
+  margin: 15px auto;
+  border: 1.5px solid;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #a1a2a5;
+  display: grid;
+  gap: 1px;
+}
+.gridSolution div {
+  display: grid;
+  gap: 1px;
+  grid-template-columns: repeat(7, 1fr);
+}
+.gridSolution span {
+  aspect-ratio: 1;
+  background: white;
+}
+.gridSolution .ink {
+  background: var(--ink);
+}
+.previewFoot {
+  margin-top: 20px;
+  padding-top: 11px;
+  border-top: 1px solid var(--rule);
+}
+.previewFoot .link {
+  color: var(--blue);
+}
+.previewFoot :disabled {
+  color: var(--muted);
+}
+.preview > .error {
+  margin-bottom: 30px;
+}
+@media (max-width: 1160px) {
+  .previewLayout {
+    grid-template-columns: minmax(0, 1fr) 324px;
+    gap: 24px;
+  }
+  .previewTools {
+    padding: 28px 18px 19px;
+  }
+  .previewChallenge {
+    padding: 24px 24px 16px;
+  }
+  .previewChallenge .runRows code {
+    font-size: 12px;
+  }
+  .previewChallenge .patches > div {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 1020px) {
+  .preview {
+    max-width: 700px;
+    margin-top: 25px;
+  }
+  .previewLayout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "tools" "puzzle";
+    gap: 22px;
+  }
+  .previewTools {
+    position: relative;
+    top: auto;
+  }
+  .previewTools .tape {
+    display: none;
+  }
+  .previewTools {
+    padding: 18px 24px;
+  }
+  .previewTools .jump {
+    justify-content: start;
+    gap: 10px;
+    margin: 14px 0 0;
+  }
+  .reveal {
+    position: absolute;
+    right: 24px;
+    top: 54px;
+    width: auto;
+    min-height: 40px;
+    padding: 8px 16px;
+  }
+  .previewIntro {
+    margin-bottom: 20px;
+    gap: 10px;
+  }
+  .previewIntro .actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+@media (max-width: 680px) {
+  .previewIntro {
+    font-size: 15px;
+  }
+  .previewIntro .actions {
+    font-size: 14px;
+    gap: 8px;
+  }
+  .previewIntro .link {
+    gap: 5px;
+  }
+  .previewIntro .secondary,
+  .tools .previewLink {
+    font-size: 14px;
+    padding: 8px;
+    gap: 6px;
+    min-height: 43px;
+  }
+  .previewChallenge {
+    padding: 20px 22px 15px;
+  }
+  .previewChallenge .runRows code {
+    font-size: clamp(12px, 3.7vw, 16px);
+  }
+  .previewTools {
+    padding: 16px 18px;
+  }
+  .previewTools h2 {
+    font-size: 18px;
+  }
+  .previewTools .jump {
+    justify-content: space-between;
+    gap: 4px;
+    margin: 13px 0;
+  }
+  .reveal {
+    width: 100%;
+    position: static;
+    font-size: 15px;
+  }
+  .previewLayout {
+    gap: 18px;
+  }
+  .previewFoot .link {
+    font-size: 15px;
+  }
+}
+@media (max-width: 389px) {
+  .previewTools {
+    padding: 15px;
+  }
+  .previewChallenge {
+    padding: 15px;
+  }
+  .jump button {
+    width: 35px;
+  }
+  .previewIntro .actions {
+    font-size: 13px;
+  }
+  .previewIntro .secondary {
+    font-size: 13px;
+  }
+  .previewIntro svg {
+    width: 16px;
+  }
+  .previewTools .row {
+    gap: 5px;
+  }
+  .previewTools h2 {
+    font-size: 17px;
+  }
+  .previewFoot .link {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .worked pre {
+    font-size: 12px;
+  }
+}

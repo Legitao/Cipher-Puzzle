@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 304" fill="none" stroke="#191a1d" stroke-linejoin="round" stroke-linecap="round" stroke-width="4">
+<title>A smiling yellow padlock detective running with a magnifying glass</title>
+<defs>
+  <g id="spark"><path fill="#ffda39" d="M0-19Q3-3 15 0 3 3 0 19-3 3-15 0-3-3 0-19Z"/></g>
+  <path id="shoe" d="M-16-17Q-11-11 4-12L19-16Q30-31 41-27C54-25 61-9 61 1Q62 11 49 12L-19 12Q-25 11-25 5L-22-14Q-21-20-16-17Z"/>
+</defs>
+<g stroke-width="3">
+<use href="#spark" transform="translate(107 53) rotate(-9) scale(.93)"/>
+<use href="#spark" transform="translate(425 185) rotate(12) scale(.85)"/>
+<path d="M48 116l65-8M74 128l19-2M8 180h47M31 192h27" stroke-width="3.5"/>
+<path d="M449 21l7-14M466 35l18-8M476 58l10 2" stroke-width="4"/>
+<path d="M73 72v12m-6-6h12m232-53v12m-6-6h12m87 205v16m-8-8h16M51 243v12m-6-6h12" stroke-width="3.5"/>
+</g>
+<ellipse cx="226" cy="284" rx="128" ry="5.5" fill="#191a1d" stroke="none"/>
+<!-- Flexible legs and running shoes -->
+<path d="M203 194Q185 230 172 235L122 217M243 196Q270 184 289 192Q300 198 311 237" stroke-width="19"/>
+<g transform="translate(118 212) rotate(110)">
+<rect x="-15" y="-29" height="19" width="30" rx="6" fill="white"/>
+<use href="#shoe" fill="#fffefa"/>
+<path d="M-23 2Q0 4 23 3L61 1M27-22Q37-15 37 1" stroke-width="3"/>
+<path d="M0-8l-2 5m12-6L6-3m13-9-4 7" stroke-width="3"/>
+</g>
+<g transform="translate(316 233) rotate(-20)">
+<rect x="-17" y="-27" height="17" width="34" rx="6" fill="white"/>
+<use href="#shoe" fill="#fffefa"/>
+<path d="M-23 2Q0 4 23 3L61 1M27-22Q37-15 37 1" stroke-width="3"/>
+<path d="M0-8l-2 5m12-6L6-3m13-9-4 7" stroke-width="3"/>
+</g>
+<!-- Arms -->
+<path d="M149 123Q105 127 92 165m211-39q23 38 57 9" stroke-width="15"/>
+<g fill="#fffefa" transform="translate(91 166) rotate(16)">
+<rect x="-15" y="-16" width="31" height="14" rx="6"/>
+<path d="M-11-2Q-26 3-21 20Q-19 29-12 27Q-7 34 0 30Q9 34 12 24Q25 22 17 5L10-2Z"/>
+<path d="M12 24Q11 14 5 11M0 30L-2 21m-10 6-1-8" stroke-width="3"/>
+</g>
+<g transform="rotate(-10 222 120)">
+<!-- Steel shackle -->
+<path d="M178 99V66a50 50 0 01100 0v33" stroke-width="29"/>
+<path d="M178 99V66a50 50 0 01100 0v33" stroke="#d0d8e1" stroke-width="20"/>
+<path d="M173 72V62Q175 24 218 12" stroke="white" stroke-width="6"/>
+<path d="M264 38Q274 50 272 78" stroke="#818b9b" stroke-width="5"/>
+<!-- Case -->
+<rect x="140" y="78" width="167" height="128" rx="23" fill="#efa91e" stroke-width="5"/>
+<rect x="153" y="78" width="154" height="128" rx="23" fill="#ffda39" stroke-width="4.5"/>
+<path d="M165 113v-10q0-14 15-14h18" stroke="#fff3a9" stroke-width="5"/>
+<!-- Face -->
+<path d="M211 116q8-9 17-6m33-1q11-3 16 6" stroke-width="4"/>
+<ellipse cx="224" cy="134" rx="6.5" ry="14" fill="#191a1d" stroke="none"/>
+<ellipse cx="269" cy="134" rx="6.5" ry="14" fill="#191a1d" stroke="none"/>
+<path d="M222 160Q246 168 266 158Q263 184 242 182Q227 181 222 160Z" fill="#191a1d"/>
+<path d="M230 173q13-7 24 4-15 10-24-4" fill="#ff8260" stroke="none"/>
+<path d="M203 149l-3 6m11-5-3 6m75-6-3 6m10-5-2 5" stroke="#e59024" stroke-width="3"/>
+</g>
+<!-- Magnifier -->
+<path d="M391 103l-38 55" stroke-width="18"/>
+<path d="M385 112l-29 42" stroke="#6e8bff" stroke-width="9"/>
+<circle cx="414" cy="73" r="49" fill="#191a1d"/>
+<circle cx="410" cy="71" r="48" fill="#fffefa"/>
+<circle cx="410" cy="71" r="40" fill="#accffb"/>
+<path d="M383 69q2-19 20-24m9-1h2" stroke="#fff" stroke-width="7"/>
+<path d="M434 78q-2 10-10 14" stroke="white" stroke-width="4"/>
+<!-- Glove -->
+<g transform="translate(351 139) rotate(-30)" fill="#fffefa">
+<rect x="-20" y="-16" width="15" height="33" rx="6"/>
+<path d="M-7-10Q-4-24 6-23L22-20Q30-16 27-10Q35-5 30 2Q34 10 26 13Q23 25 3 19Q-4 17-7 11Z"/>
+<path d="M-4-8Q10-16 13-10Q18-3 6 0M27-10l-8-1m11 13-11-2m7 13-10-3" stroke-width="3"/>
+</g>
+</svg>
