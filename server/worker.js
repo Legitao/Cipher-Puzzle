@@ -3,7 +3,7 @@ import { normalize } from "./normalize.js";
 import { solutionFor } from "./solutions.js";
 import { finishedFirst } from "../src/standings.js";
 
-const duration = 300_000;
+const duration = 600_000;
 const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const code = (size) =>
   Array.from(crypto.getRandomValues(new Uint8Array(size)), (b) => alphabet[b % 32]).join("");

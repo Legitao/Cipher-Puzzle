@@ -15,20 +15,20 @@ export function Briefing({ radio, letters }) {
       <h2>The Last Transmission</h2>
       {letters ? (
         <p>
-          A research balloon has taken a photo of a storm, and your team has five minutes to get it.
+          A research balloon has taken a photo of a storm, and your team has ten minutes to get it.
           Find out which station is calling, fix the radio signal and guide a drone through the
           storm. Then send one last coded message to ask for the photo.
         </p>
       ) : radio ? (
         <p>
-          A research balloon has photographed a storm. You have five minutes to tune the radio,
+          A research balloon has photographed a storm. You have ten minutes to tune the radio,
           contact the ground station and request the photo. Read the bits carefully and use the code
           tables on each puzzle.
         </p>
       ) : (
         <p>
           A research balloon has photographed a developing storm. Its radio is failing, and the
-          battery has enough power for one last transmission. Your team has five minutes to recover
+          battery has enough power for one last transmission. Your team has ten minutes to recover
           the original image and check the signal.
         </p>
       )}

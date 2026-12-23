@@ -212,7 +212,7 @@ test("two teams, laptop teacher, live projector, hints, reload, grading and earl
   await expect(tablet.locator(".challenge h1")).toHaveText(titles[0]);
   await verifyKnowledge(tablet, 0);
   await verifyKnowledgeLayout(tablet);
-  await expect(phone.locator(".timer")).toHaveText(/^(04:5[0-9]|05:00)$/);
+  await expect(phone.locator(".timer")).toHaveText(/^(09:5[0-9]|10:00)$/);
   await verifyKnowledge(phone, 0);
   expect(await phone.locator("#knowledge").textContent()).toBe(
     await tablet.locator("#knowledge").textContent(),
