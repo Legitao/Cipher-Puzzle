@@ -130,6 +130,7 @@ test("full playthrough, single hint, stale submission and final answer checking"
     assert.equal(row.solved, i);
     if (i === 1) {
       assert.equal(row.voting, false);
+      assert.equal(row.twoRails, false);
       assert.equal(row.puzzle.kind, "repair");
       assert.deepEqual(Object.keys(row.puzzle.data).sort(), ["bits", "direction", "mask"]);
       const [rotated, output] = solve(row.puzzle).split("/");
@@ -314,7 +315,7 @@ test("teacher previews use independent examples and never write a room, score, a
   assert.deepEqual(Object.keys(sample), ["puzzles"]);
   assert.deepEqual(
     sample.puzzles.map((p) => p.kind),
-    ["morse", "repair", "rail", "shift", "drone", "request"],
+    ["morse", "repair", "fence", "shift", "flight", "request"],
   );
   for (const p of sample.puzzles) {
     assert.equal(solve(p), p.answer);
@@ -362,8 +363,8 @@ test("the signal hint reveals the rotation only and costs two points once", asyn
   row = await student("answer", submit(current));
   assert.equal(row.score, 18);
   assert.equal(row.solved, 2);
-  assert.equal(row.puzzle.kind, "rail");
-  assert.match(row.puzzle.data.report, /^[A-Z]{5}$/);
+  assert.equal(row.puzzle.kind, "fence");
+  assert.match(row.puzzle.data.report, /^[A-Z]{8}$/);
 });
 
 test("an existing session can still play its assigned voting puzzle and see the same field report", async () => {
@@ -377,6 +378,7 @@ test("an existing session can still play its assigned voting puzzle and see the 
   const lobby = await student("team");
   assert.equal(lobby.letters, true);
   assert.equal(lobby.voting, true);
+  assert.equal(lobby.twoRails, true);
   await teacher("teacher/start", room);
   let row = await student("team");
   for (const saved of votingRound) {

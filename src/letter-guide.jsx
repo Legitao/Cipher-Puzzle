@@ -36,19 +36,24 @@ function MorseChart() {
   );
 }
 
-function RailDemo() {
+// Rows holds the rail each letter sits on, counting from zero at the top.
+function RailDemo({ word, rows, label }) {
+  const names = rows.includes(2) ? ["Top", "Middle", "Bottom"] : ["Top", "Bottom"];
+  const height = names.length * 30;
+  const points = rows.map((row, i) => [((i + 0.5) * 100) / word.length, row * 30 + 15].join(","));
   return (
     <div
-      className="railDemo"
+      className={"railDemo" + (names.length === 3 ? " threeRails" : "")}
       role="img"
-      aria-label="RADIO alternates between two rows. R, D, O are on top. A, I are on the bottom."
+      aria-label={label}
     >
-      <span>Top</span>
-      <span>Bottom</span>
+      {names.map((name) => (
+        <span key={name}>{name}</span>
+      ))}
       <div>
-        <svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true">
+        <svg viewBox={"0 0 100 " + height} preserveAspectRatio="none" aria-hidden="true">
           <polyline
-            points="10,14 30,46 50,14 70,46 90,14"
+            points={points.join(" ")}
             fill="none"
             stroke="currentColor"
             strokeWidth="1.5"
@@ -56,8 +61,8 @@ function RailDemo() {
             vectorEffect="non-scaling-stroke"
           />
         </svg>
-        {Array.from("RADIO", (letter, i) => (
-          <b key={letter} className={"railCol" + i}>
+        {Array.from(word, (letter, i) => (
+          <b key={i} className={"railCol" + i + " railRow" + rows[i]}>
             {letter}
           </b>
         ))}
@@ -132,10 +137,35 @@ export const letterTopics = {
           row, then keep switching back and forth. When you’re done, read across the{" "}
           <strong>top row</strong>, then the <strong>bottom row</strong>.
         </p>
-        <RailDemo />
+        <RailDemo
+          word="RADIO"
+          rows={[0, 1, 0, 1, 0]}
+          label="RADIO alternates between two rows. R, D, O are on top. A, I are on the bottom."
+        />
         <Example>
           <code>RADIO</code> splits into <code>RDO</code> on top and <code>AI</code> on the bottom.
           Put them together to get <strong>RDOAI</strong>.
+        </Example>
+      </>
+    ),
+  },
+  fence: {
+    title: "The three-rail fence cipher",
+    body: (
+      <>
+        <p>
+          A “rail” is just a row. Write the letters in a zigzag: top, middle, bottom, then back up
+          through the middle to the top, and so on. Then read across the <strong>top row</strong>,
+          the <strong>middle row</strong> and the <strong>bottom row</strong>.
+        </p>
+        <RailDemo
+          word="WEATHER"
+          rows={[0, 1, 2, 1, 0, 1, 2]}
+          label="WEATHER zigzags across three rows. W, H are on top. E, T, E are in the middle. A, R are on the bottom."
+        />
+        <Example>
+          <code>WEATHER</code> splits into <code>WH</code>, <code>ETE</code> and <code>AR</code>.
+          Put them together to get <strong>WHETEAR</strong>.
         </Example>
       </>
     ),
@@ -165,8 +195,8 @@ export const letterTopics = {
         <ol className="radioSteps">
           <li>Shift each letter forward by the key. After Z, go back to A.</li>
           <li>
-            Put the <strong>shifted</strong> letters on two rails. Write down the first and third
-            letters, then the second and fourth.
+            Put the <strong>shifted</strong> letters on just two rails, top and bottom. Write down
+            the first and third letters, then the second and fourth.
           </li>
         </ol>
         <Example>
@@ -178,11 +208,15 @@ export const letterTopics = {
   },
 };
 
-export function LetterGuide({ voting = false }) {
+// The longer flight puzzle follows the same rules on a bigger map.
+letterTopics.flight = letterTopics.drone;
+
+export function LetterGuide({ voting = false, twoRails = false }) {
+  const hidden = [voting ? "repair" : "vote", twoRails ? "fence" : "rail", "flight"];
   return (
     <div className="cs-reference radioGuide letterGuide">
       {Object.entries(letterTopics)
-        .filter(([kind]) => kind !== (voting ? "repair" : "vote"))
+        .filter(([kind]) => !hidden.includes(kind))
         .map(([kind, topic], i) => (
           <section key={kind}>
             <h3>

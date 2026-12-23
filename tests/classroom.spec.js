@@ -55,14 +55,14 @@ async function verifyKnowledge(page, i) {
     await expect(page.locator("#answer,.reports")).toHaveCount(0);
   }
   if (i === 2) {
-    await expect(panel.locator(".railDemo b")).toHaveText([..."RADIO"]);
-    await expect(panel).toContainText("RDOAI");
-    await expect(page.locator(".reportWord code")).toHaveCount(5);
+    await expect(panel.locator(".railDemo b")).toHaveText([..."WEATHER"]);
+    await expect(panel).toContainText("WHETEAR");
+    await expect(page.locator(".reportWord code")).toHaveCount(8);
   }
   if (i === 3 || i === 5) await expect(panel.locator(".letterStrip b")).toHaveText(letters);
   if (i === 3) await expect(panel).toContainText("BOX becomes ERA");
   if (i === 4) {
-    await expect(page.locator(".flightPlan strong")).toHaveCount(4);
+    await expect(page.locator(".flightPlan strong")).toHaveCount(6);
     await expect(page.locator(".droneStart")).toHaveCount(1);
     await expect(panel).toContainText("a quarter turn");
   }
@@ -140,7 +140,7 @@ test("English join page and on-screen CS guide scale from phone to laptop", asyn
   );
   await expect(page.locator("#guide .guideExample")).toHaveCount(6);
   await expect(page.locator("#guide .morseChart b")).toHaveCount(26);
-  await expect(page.locator("#guide .railDemo b")).toHaveText([..."RADIO"]);
+  await expect(page.locator("#guide .railDemo b")).toHaveText([..."WEATHER"]);
   await expect(page.locator("#guide")).not.toContainText(noBases);
   for (const width of [320, 375, 768, 1366]) {
     await page.setViewportSize({ width, height: 768 });
@@ -248,7 +248,7 @@ test("two teams, laptop teacher, live projector, hints, reload, grading and earl
     const before = await phone.locator(".status .badge").textContent();
     await verifyKnowledge(phone, i);
     if (i === 2) {
-      expect((await readPuzzle(phone, i)).data.report).toMatch(/^[A-Z]{5}$/);
+      expect((await readPuzzle(phone, i)).data.report).toMatch(/^[A-Z]{8}$/);
       expect(
         await phone.evaluate(() =>
           Object.keys(sessionStorage).filter((k) => k.startsWith("signal:")),
@@ -327,9 +327,9 @@ test("two teams, laptop teacher, live projector, hints, reload, grading and earl
     }
     if (i === 4) {
       const cells = phone.locator(".flightMap button");
-      await expect(cells).toHaveCount(16);
+      await expect(cells).toHaveCount(25);
       const { grid } = (await readPuzzle(phone, 4)).data;
-      const n = grid.slice(0, 2).includes("@") ? 4 : 0;
+      const n = grid.slice(0, 2).includes("@") ? 5 : 0;
       await expect(button(phone, "Reset")).toBeDisabled();
       await expect(button(phone, "Check route")).toBeDisabled();
       await cells.nth(n).focus();
@@ -375,7 +375,7 @@ test("two teams, laptop teacher, live projector, hints, reload, grading and earl
       for (const [j, letter] of Array.from(answer).entries()) {
         await expect(
           phone.getByRole("button", { name: new RegExp("^" + letter + ", row ") }),
-        ).toHaveAccessibleName(new RegExp("move " + (j + 1) + " of 4$"));
+        ).toHaveAccessibleName(new RegExp("move " + (j + 1) + " of 6$"));
       }
       await shot(phone, "route");
       await axe(phone);

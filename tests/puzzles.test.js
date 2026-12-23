@@ -18,7 +18,7 @@ test("6,144 randomized puzzles have unique solutions and no same-stage repeats",
       const [station, repair, rails, reply, map, photo] = set;
       assert.deepEqual(
         set.map((p) => p.kind),
-        ["morse", "repair", "rail", "shift", "drone", "request"],
+        ["morse", "repair", "fence", "shift", "flight", "request"],
       );
       assert.equal(station.data.signals.length, 4);
       for (const group of station.data.signals) assert.match(group, /^[.-]{1,4}$/);
@@ -38,17 +38,25 @@ test("6,144 randomized puzzles have unique solutions and no same-stage repeats",
       assert.notEqual(corrected, bits);
       assert.notEqual(mask, bits);
       assert.ok(mask.slice(0, 4).includes("1") && mask.slice(4).includes("1"));
-      assert.match(rails.data.report, /^[A-Z]{5}$/);
-      assert.match(rails.answer, /^[A-Z]{5}$/);
+      assert.match(rails.data.report, /^[A-Z]{8}$/);
+      assert.match(rails.answer, /^[A-Z]{8}$/);
+      assert.notEqual(rails.answer, rails.data.report);
       assert.equal(reply.data.station, station.answer);
       assert.ok(reply.data.shift >= 2 && reply.data.shift <= 7);
       assert.match(reply.answer, /^[A-Z]{4}$/);
-      assert.match(map.data.grid, /^[A-Z@]{16}$/);
-      assert.equal(new Set(map.data.grid).size, 16);
-      assert.equal(new Set(map.answer).size, 4);
-      assert.deepEqual([...map.data.commands].sort(), ["Ahead", "Ahead", "Left", "Right"]);
-      assert.ok(["Up", "Down", "Right", "Left"].includes(map.data.facing));
-      assert.match(map.answer, /^[A-Z]{4}$/);
+      assert.match(map.data.grid, /^[A-Z@]{25}$/);
+      assert.equal(new Set(map.data.grid).size, 25);
+      assert.equal(new Set(map.answer).size, 6);
+      assert.deepEqual([...map.data.commands].sort(), [
+        "Ahead",
+        "Ahead",
+        "Left",
+        "Left",
+        "Right",
+        "Right",
+      ]);
+      assert.ok(["Down", "Right", "Left"].includes(map.data.facing));
+      assert.match(map.answer, /^[A-Z]{6}$/);
       assert.match(photo.data.image, /^[A-Z]{4}$/);
       assert.notEqual(photo.data.image[1], photo.data.image[2]);
       assert.notEqual(photo.data.shift, reply.data.shift);
@@ -73,7 +81,9 @@ test("accept equivalent answers and reject incomplete or malformed entries", () 
     ["morse", " N ova ", "NOVA"],
     ["vote", "s n o w y", "SNOWY"],
     ["rail", "rdo ai", "RDOAI"],
+    ["fence", "wx yz abcd", "WXYZABCD"],
     ["drone", "T b E g", "TBEG"],
+    ["flight", "T b E g k R", "TBEGKR"],
     ["request", "No cr", "NOCR"],
     ["battery", "073 %", "73"],
     ["battery", "100", "100"],
@@ -106,7 +116,9 @@ test("accept equivalent answers and reject incomplete or malformed entries", () 
     ["morse", "...."],
     ["vote", "ECHO"],
     ["rail", "23514"],
+    ["fence", "RDOAI"],
     ["drone", "A7JK"],
+    ["flight", "TBEG"],
     ["request", "49 50 51 52"],
     ["request", "NOCRX"],
     ["battery", "101"],

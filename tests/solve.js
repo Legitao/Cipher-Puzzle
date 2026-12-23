@@ -12,19 +12,21 @@ export const codebook =
     " ",
   );
 function follow({ grid, facing, commands }) {
-  const right = { "-4": 1, 1: 4, 4: -1, "-1": -4 };
-  const left = { "-4": -1, 1: -4, 4: 1, "-1": 4 };
+  const n = Math.sqrt(grid.length);
+  assert.ok(Number.isInteger(n));
+  const right = { [-n]: 1, 1: n, [n]: -1, "-1": -n };
+  const left = { [-n]: -1, 1: -n, [n]: 1, "-1": n };
   let pos = grid.indexOf("@");
   assert.notEqual(pos, -1);
-  let step = { Up: -4, Down: 4, Left: -1, Right: 1 }[facing];
+  let step = { Up: -n, Down: n, Left: -1, Right: 1 }[facing];
   return commands
     .map((command) => {
       if (command === "Left") step = left[step];
       else if (command === "Right") step = right[step];
       else assert.equal(command, "Ahead");
       const next = pos + step;
-      if (Math.abs(step) === 1) assert.equal(Math.floor(next / 4), Math.floor(pos / 4));
-      assert.ok(next >= 0 && next < 16);
+      if (Math.abs(step) === 1) assert.equal(Math.floor(next / n), Math.floor(pos / n));
+      assert.ok(next >= 0 && next < grid.length);
       pos = next;
       assert.notEqual(grid[pos], "@");
       return grid[pos];
@@ -61,7 +63,12 @@ export function solve({ kind, data }) {
         .join("");
     case "rail":
       return [0, 2, 4, 1, 3].map((i) => data.report[i]).join("");
+    case "fence": {
+      assert.equal(data.report.length, 8);
+      return [0, 4, 1, 3, 5, 7, 2, 6].map((i) => data.report[i]).join("");
+    }
     case "drone":
+    case "flight":
       return follow(data);
     case "request": {
       const word = move(data.image, data.shift);

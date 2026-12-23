@@ -298,7 +298,13 @@ function GuideContent() {
     </>
   );
 }
-export function Guide({ classic = false, previous = false, radio = false, voting = false }) {
+export function Guide({
+  classic = false,
+  previous = false,
+  radio = false,
+  voting = false,
+  twoRails = false,
+}) {
   const title = classic ? "Cipher guide" : "CS guide";
   const legacyHandout = classic || previous || radio || voting;
   return (
@@ -329,7 +335,11 @@ export function Guide({ classic = false, previous = false, radio = false, voting
           </button>
         </div>
       </div>
-      {classic ? <GuideContent /> : <CSGuide previous={previous} radio={radio} voting={voting} />}
+      {classic ? (
+        <GuideContent />
+      ) : (
+        <CSGuide previous={previous} radio={radio} voting={voting} twoRails={twoRails} />
+      )}
     </dialog>
   );
 }

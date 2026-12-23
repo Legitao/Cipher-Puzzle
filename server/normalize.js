@@ -15,6 +15,10 @@ export function normalize(kind, input) {
     case "vote":
     case "rail":
       return /^[A-Z](?:\s*[A-Z]){4}$/.test(value) ? value.replace(/\s/g, "") : null;
+    case "fence":
+      return /^[A-Z](?:\s*[A-Z]){7}$/.test(value) ? value.replace(/\s/g, "") : null;
+    case "flight":
+      return /^[A-Z](?:\s*[A-Z]){5}$/.test(value) ? value.replace(/\s/g, "") : null;
     case "morse":
     case "drone":
     case "request":

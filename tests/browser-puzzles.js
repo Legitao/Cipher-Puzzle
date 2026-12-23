@@ -8,13 +8,13 @@ export const titles = [
   "Guide the relay drone",
   "Request the storm photo",
 ];
-export const kinds = ["morse", "repair", "rail", "shift", "drone", "request"];
+export const kinds = ["morse", "repair", "fence", "shift", "flight", "request"];
 export const submitLabel = (i) =>
   i === 1 ? "Check signal" : i === 5 ? "Send request" : i === 4 ? "Check route" : "Check answer";
 export const topics = [
   "Reading Morse code",
   "Bit rotation and XOR",
-  "The two-rail fence cipher",
+  "The three-rail fence cipher",
   "The Caesar cipher",
   "Following directions",
   "Combining two ciphers",

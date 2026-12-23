@@ -19,17 +19,18 @@ test("all six teacher solutions show the steps and match independently solved an
         assert.doesNotMatch([p.title, p.hint, steps(p)].join(" "), noBases);
       }
       const [call, signal, rail, reply, map, final] = questions;
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < 4; i++)
         assert.ok(steps(reply).includes(call.answer[i] + " → " + reply.answer[i]));
+      for (let i = 0; i < 6; i++) {
         const cell = map.data.grid.indexOf(map.answer[i]);
         assert.ok(
           steps(map).includes(
             "to " +
               map.answer[i] +
               " (row " +
-              (Math.floor(cell / 4) + 1) +
+              (Math.floor(cell / 5) + 1) +
               ", column " +
-              ((cell % 4) + 1) +
+              ((cell % 5) + 1) +
               ")",
           ),
         );
@@ -44,8 +45,10 @@ test("all six teacher solutions show the steps and match independently solved an
       assert.ok(steps(signal).includes(signal.data.direction));
       assert.ok(signal.hint.includes(rotated));
       assert.ok(!signal.hint.includes(output));
-      assert.ok(rail.hint.includes(rail.answer.slice(0, 3)));
-      assert.ok(steps(rail).includes(rail.answer.slice(0, 3) + " + " + rail.answer.slice(3)));
+      assert.ok(rail.hint.includes(rail.answer.slice(0, 2)));
+      assert.ok(!rail.hint.includes(rail.answer.slice(2, 6)));
+      const rows = [rail.answer.slice(0, 2), rail.answer.slice(2, 6), rail.answer.slice(6)];
+      assert.ok(steps(rail).includes(rows.join(" + ")));
       const shifted = solve({
         kind: "shift",
         data: { station: final.data.image, shift: final.data.shift },
@@ -63,10 +66,10 @@ test("Morse chart, rail diagram, wraparound, relative directions and final examp
   const examples = [
     ["morse", { signals: ["...", "---", "..."] }, "SOS"],
 
-    ["rail", { report: "RADIO" }, "RDOAI"],
+    ["fence", { report: "ABCDEFGH" }, "AEBDFHCG"],
     ["shift", { station: "BOX", shift: 3 }, "ERA"],
     [
-      "drone",
+      "flight",
       { facing: "Down", grid: "ABCD@EFGHIJKLMNO", commands: ["Left", "Ahead", "Right", "Ahead"] },
       "EFJN",
     ],

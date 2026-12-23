@@ -18,6 +18,11 @@ export const letterControls = {
     placeholder: "Five letters",
     format: "Enter the top row first, then the bottom row.",
   },
+  fence: {
+    label: "Scrambled report",
+    placeholder: "Eight letters",
+    format: "Enter the top row, then the middle row, then the bottom row.",
+  },
   request: {
     label: "Coded photo request",
     placeholder: "Four letters",
@@ -26,19 +31,21 @@ export const letterControls = {
 
 const arrows = { Up: "↑", Right: "→", Down: "↓", Left: "←" };
 function Drone({ grid, facing, commands, path = "", onChange }) {
+  const size = Math.sqrt(grid.length);
+  const moves = commands.length;
   function enter(letter) {
     if (letter === "@") return;
     const index = path.indexOf(letter);
     if (index !== -1) onChange(path.slice(0, index));
-    else if (path.length < 4) onChange(path + letter);
+    else if (path.length < moves) onChange(path + letter);
   }
   function navigate(e) {
     const tiles = Array.from(e.currentTarget.querySelectorAll("button"));
     const i = tiles.indexOf(e.target);
-    const offset = { ArrowUp: -4, ArrowDown: 4, ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    const offset = { ArrowUp: -size, ArrowDown: size, ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (!offset || i < 0) return;
     e.preventDefault();
-    if ((offset === 1 && i % 4 === 3) || (offset === -1 && i % 4 === 0)) return;
+    if ((offset === 1 && i % size === size - 1) || (offset === -1 && i % size === 0)) return;
     tiles[i + offset]?.focus();
   }
   return (
@@ -55,7 +62,7 @@ function Drone({ grid, facing, commands, path = "", onChange }) {
           </b>
         </span>
       </div>
-      <div className="flightBody">
+      <div className={"flightBody" + (size === 5 ? " longFlight" : "")}>
         <div className="flightPlan" role="group" aria-label="Commands and selected letters">
           {commands.map((command, i) => (
             <div
@@ -77,7 +84,7 @@ function Drone({ grid, facing, commands, path = "", onChange }) {
           {Array.from(grid, (letter, i) => {
             const place = path.indexOf(letter);
             const start = letter === "@";
-            const location = "row " + (Math.floor(i / 4) + 1) + ", column " + ((i % 4) + 1);
+            const location = "row " + (Math.floor(i / size) + 1) + ", column " + ((i % size) + 1);
             return (
               <div className="mapCell" key={letter}>
                 <button
@@ -87,10 +94,10 @@ function Drone({ grid, facing, commands, path = "", onChange }) {
                     (start ? "Start facing " + facing.toLowerCase() : letter) +
                     ", " +
                     location +
-                    (place < 0 ? "" : ", move " + (place + 1) + " of 4")
+                    (place < 0 ? "" : ", move " + (place + 1) + " of " + moves)
                   }
                   aria-pressed={start ? undefined : place >= 0}
-                  aria-disabled={start || (path.length === 4 && place === -1)}
+                  aria-disabled={start || (path.length === moves && place === -1)}
                   tabIndex={start ? -1 : 0}
                   onClick={() => enter(letter)}
                 >
@@ -104,7 +111,7 @@ function Drone({ grid, facing, commands, path = "", onChange }) {
       </div>
       <div className="flightControls">
         <span role="status" aria-live="polite" aria-atomic="true">
-          {path.length}/4
+          {path.length}/{moves}
           {path && <code>{" · " + path}</code>}
         </span>
         <button
@@ -176,11 +183,13 @@ export function LetterQuestion({ kind, data, knowledge, path, onChange }) {
         </>
       );
     case "rail":
+    case "fence":
       return (
         <>
           <p>
-            The weather team needs this field report. Scramble it with the two-rail fence cipher.
-            What five letters will you send?
+            The weather team needs this field report. Scramble it with the{" "}
+            {kind === "fence" ? "three" : "two"}-rail fence cipher. What{" "}
+            {kind === "fence" ? "eight" : "five"} letters will you send?
           </p>
           {knowledge}
           <div className="dataCard">
@@ -188,7 +197,7 @@ export function LetterQuestion({ kind, data, knowledge, path, onChange }) {
               <CloudSun aria-hidden="true" />
               Received report
             </strong>
-            <div className="reportWord">
+            <div className={"reportWord" + (kind === "fence" ? " longReport" : "")}>
               {Array.from(data.report, (letter, i) => (
                 <code key={i}>{letter}</code>
               ))}
@@ -197,6 +206,7 @@ export function LetterQuestion({ kind, data, knowledge, path, onChange }) {
         </>
       );
     case "drone":
+    case "flight":
       return (
         <>
           <p>

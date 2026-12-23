@@ -102,6 +102,8 @@ function studentView(row) {
   const result = {
     radio,
     letters,
+    // Older rounds scramble the report on two rails.
+    twoRails: letters && puzzles[2].kind === "rail",
     voting: letters && puzzles[1].kind === "vote",
     mission: letters || radio || puzzles[0].kind === "filename",
     ...session(row),

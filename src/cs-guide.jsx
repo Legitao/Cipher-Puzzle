@@ -238,9 +238,9 @@ function GuideTopic({ kind }) {
   );
 }
 
-export function CSGuide({ previous = false, radio = false, voting = false }) {
+export function CSGuide({ previous = false, radio = false, voting = false, twoRails = false }) {
   if (radio) return <RadioGuide />;
-  if (!previous) return <LetterGuide voting={voting} />;
+  if (!previous) return <LetterGuide voting={voting} twoRails={twoRails} />;
   return (
     <div className="cs-reference">
       <GuideTopic kind="filename" />

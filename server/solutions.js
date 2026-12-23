@@ -1,4 +1,4 @@
-import { shiftWord, rails } from "./puzzles.js";
+import { shiftWord, rails, threeRails } from "./puzzles.js";
 import { marks } from "../src/morse.js";
 
 function correspond(from, to) {
@@ -7,6 +7,7 @@ function correspond(from, to) {
 
 function flightSteps({ grid, facing, commands }, answer) {
   const directions = ["up", "right", "down", "left"];
+  const size = Math.sqrt(grid.length);
   let heading = directions.indexOf(facing.toLowerCase());
   return commands.map((command, i) => {
     heading = (heading + { Ahead: 0, Right: 1, Left: 3 }[command]) % 4;
@@ -18,9 +19,9 @@ function flightSteps({ grid, facing, commands }, answer) {
       " to " +
       answer[i] +
       " (row " +
-      (Math.floor(index / 4) + 1) +
+      (Math.floor(index / size) + 1) +
       ", column " +
-      ((index % 4) + 1) +
+      ((index % size) + 1) +
       ")."
     );
   });
@@ -62,12 +63,14 @@ export function solutionFor({ kind, data, answer }) {
         ],
       };
     }
-    case "rail": {
-      const [top, bottom] = rails(data.report);
+    case "fence": {
+      const rows = threeRails(data.report);
       steps = [
-        "Letters 1, 3 and 5 form the top rail, " + top + ".",
-        "Letters 2 and 4 form the bottom rail, " + bottom + ".",
-        "Join the rows to get " + top + " + " + bottom + " → " + answer + ".",
+        "Write the letters in a zigzag: down to the bottom rail, then back up.",
+        "Letters 1 and 5 form the top rail, " + rows[0] + ".",
+        "Letters 2, 4, 6 and 8 form the middle rail, " + rows[1] + ".",
+        "Letters 3 and 7 form the bottom rail, " + rows[2] + ".",
+        "Join the rows to get " + rows.join(" + ") + " → " + answer + ".",
       ];
       break;
     }
@@ -79,7 +82,7 @@ export function solutionFor({ kind, data, answer }) {
         correspond(data.station, answer),
       ];
       break;
-    case "drone":
+    case "flight":
       steps = [
         "Start facing " + data.facing.toLowerCase() + ". Turn from the drone’s point of view.",
         ...flightSteps(data, answer),

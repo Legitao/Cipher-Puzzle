@@ -335,6 +335,7 @@ export function Student({ room }) {
           classic={classic}
           radio={data?.radio}
           voting={data?.voting}
+          twoRails={data?.twoRails}
           previous={data?.mission && !data?.radio && !data?.letters}
         />
       )}

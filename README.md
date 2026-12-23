@@ -59,11 +59,11 @@ A correct answer unlocks the next puzzle. These suggested times include all ten 
 
 | Stage | What the team does | Suggested time |
 | --- | --- | --- |
-| 1. Identify the station | Use the Morse chart to read a four-letter call sign. Give one signal group to each member. | 1½ min |
+| 1. Identify the station | Use the Morse chart to read a four-letter call sign. Give one signal group to each member. | 1 min |
 | 2. Repair the signal | Rotate the incoming signal two places, then apply the XOR mask. Set both rows of switches to receive the field report. | 2 min |
-| 3. Scramble the report | Put the received word on two alternating rails and read the top row first. | 1½ min |
+| 3. Scramble the report | Write the eight-letter report in a zigzag on three rails, then read the top, middle and bottom rows. | 1½ min |
 | 4. Send a coded reply | Apply the given Caesar shift to the call sign from the first puzzle. Continue at A after Z. | 1½ min |
-| 5. Guide the relay drone | Follow four instructions relative to the drone’s current heading. Select the four squares it visits. | 1½ min |
+| 5. Guide the relay drone | Follow six instructions relative to the drone’s current heading on a 5 × 5 map. Select the six squares it visits. | 2 min |
 | 6. Request the storm photo | Shift the photo ID, then send its letters in two-rail order. A correct answer reveals the photograph. | 2 min |
 
 The call sign reappears in puzzle 4. Puzzle 3 shows the field report received after puzzle 2, so teams can hand over the device after each puzzle. Letter case and spaces do not affect grading. On a laptop, press Enter to submit a text answer.
@@ -85,7 +85,7 @@ For a quick debrief, ask which steps changed the letters and which changed their
 ## Architecture and limits
 
 - React and Vite build static assets with locally bundled fonts, illustrations, icons and QR generation. The Cloudflare Vite plugin and the Cloudflare CLI build the Worker. `cloudflare.config.ts` declares the Worker, its D1 binding `DB` and the `TEACHER_KEY` secret. No deployment script is included.
-- `server/puzzles.js` generates six puzzles per ticket. Each stage has a distinct complete answer for each team in a session, for up to 32 teams. The server draws different call signs, reports, routes and photo IDs for every team. In puzzle 2, incoming signals, rotated rows and corrected signals are each distinct within a class. Each row has four 1s, so teams need the same number of switch changes. At least one 1 wraps around, and left and right rotations always give different rows. Drone routes include two forward moves and one turn each way. Each turn includes a move. All four destinations are distinct and stay on the map. The final key is different from the earlier Caesar shift, and the two rails always change the shifted ID. Methods and individual examples can recur across sessions.
+- `server/puzzles.js` generates six puzzles per ticket. Each stage has a distinct complete answer for each team in a session, for up to 32 teams. The server draws different call signs, reports, routes and photo IDs for every team. In puzzle 2, incoming signals, rotated rows and corrected signals are each distinct within a class. Each row has four 1s, so teams need the same number of switch changes. At least one 1 wraps around, and left and right rotations always give different rows. Reports have eight letters. Drone routes include two forward moves and two turns each way, and never start facing up. Each turn includes a move. All six destinations are distinct and stay on the 5 × 5 map. The final key is different from the earlier Caesar shift, and the two rails in puzzle 6 always change the shifted ID. Methods and individual examples can recur across sessions.
 - The teacher-only `/api/teacher/preview` endpoint generates independent examples and explanations in memory. The authenticated teacher browser checks preview answers locally. Classroom answers are checked by the Worker.
 - `server/worker.js` sends a registered team only its current puzzle during active play. The server records progress, hints and deadlines in D1. Conditional writes prevent stale or duplicate submissions from advancing twice. The projector API omits private tickets and puzzles. Teacher and team sessions use separate HTTP-only, same-site cookies. Teacher login attempts are throttled. Sign-in expires after eight hours.
 - The public link alone does not reveal a puzzle set. No app can prevent students from sharing a screenshot, a solving method or an unused ticket. Supervision still matters.

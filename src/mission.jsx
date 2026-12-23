@@ -509,7 +509,7 @@ function submission(kind, draft) {
     return draft.bits;
   }
   if (kind === "pixels" || kind === "mask") return draft.bits || "";
-  if (kind === "drone") return normalize(kind, draft.path) ?? "";
+  if (kind === "drone" || kind === "flight") return normalize(kind, draft.path) ?? "";
   const text = draft.text?.trim() || "";
   if (letterControls[kind] || radioControls[kind]) return normalize(kind, text) ?? "";
   return controls[kind].valid.test(text) ? text : "";
@@ -563,7 +563,9 @@ export function PuzzleForm({
   const storageKey = {
     repair: "signal",
     rail: "signal",
+    fence: "signal",
     drone: "route",
+    flight: "route",
     request: "route",
     mask: "switches",
     uplink: "switches",
@@ -576,9 +578,10 @@ export function PuzzleForm({
       try {
         const value = sessionStorage.getItem(sketchKey);
         if (
-          kind === "drone" &&
+          (kind === "drone" || kind === "flight") &&
           value &&
-          /^[A-Z]{1,4}$/.test(value) &&
+          /^[A-Z]+$/.test(value) &&
+          value.length <= puzzle.data.commands.length &&
           new Set(value).size === value.length &&
           [...value].every((letter) => puzzle.data.grid.includes(letter))
         )
@@ -592,7 +595,7 @@ export function PuzzleForm({
     return {};
   });
   useEffect(() => {
-    if (sketchKey && ["rail", "link", "uplink", "request"].includes(kind))
+    if (sketchKey && ["rail", "fence", "link", "uplink", "request"].includes(kind))
       try {
         sessionStorage.removeItem(sketchKey);
       } catch {}
@@ -627,7 +630,7 @@ export function PuzzleForm({
       ? "Try again in " + seconds + "s"
       : kind === "uplink" || kind === "request"
         ? "Send request"
-        : kind === "drone"
+        : kind === "drone" || kind === "flight"
           ? "Check route"
           : kind === "repair"
             ? "Check signal"
@@ -654,7 +657,7 @@ export function PuzzleForm({
         if ((await submit(answer)) === false) field.current?.select();
       }}
     >
-      {(letterControls[kind] || kind === "drone") && (
+      {(letterControls[kind] || kind === "drone" || kind === "flight") && (
         <LetterQuestion
           kind={kind}
           data={puzzle.data}

@@ -15,12 +15,13 @@ function shuffled(items) {
 const range = (n) => Array.from({ length: n }, (_, i) => i);
 const pick = (items) => items[crypto.getRandomValues(new Uint32Array(1))[0] % items.length];
 const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+// Eight letters fill three rails in a full zigzag and a half.
 const reports = (
-  "CLOUD STORM FRONT GUSTS FLOOD WINDS SMOKE FROST MISTY CLEAR SUNNY HUMID " +
-  "FOGGY RAINY SNOWY WINDY SLEET BROOK " +
-  "BANDS WAVES SURGE SWELL BLAST DRIFT SHORE SLOPE RIDGE " +
-  "FIELD LIGHT SHINE FLASH STARS NIGHT NORTH SOUTH DELTA DUNES WATER " +
-  "TRAIL COAST MARSH OCEAN RIVER CLIFF BEACH HILLS LAKES PEAKS"
+  "SNOWFALL RAINFALL DOWNPOUR FORECAST HUMIDITY MOISTURE BLIZZARD CYCLONES MONSOONS TWISTERS " +
+  "RAINBOWS SUNSHINE SUNLIGHT OVERCAST PRESSURE ALTITUDE LATITUDE SEASHORE MOUNTAIN LANDFALL " +
+  "DAYLIGHT MIDNIGHT TWILIGHT HEADWIND TAILWIND SNOWBANK ICEBERGS GLACIERS WETLANDS CURRENTS " +
+  "RAINDROP SNOWPACK FREEZING FLOODING DRENCHED HEATWAVE SEAWATER HIGHLAND LOWLANDS RIVERBED " +
+  "SANDBARS SNOWLINE DEWPOINT"
 ).split(" ");
 const shifts = [2, 3, 4, 5, 6, 7];
 
@@ -42,6 +43,12 @@ export const shiftWord = (word, amount) =>
 export function rails(word) {
   const rows = ["", ""];
   for (let i = 0; i < word.length; i++) rows[i % 2] += word[i];
+  return rows;
+}
+// Down and back up again: rows 1, 2, 3, 2, 1, 2, 3, 2.
+export function threeRails(word) {
+  const rows = ["", "", ""];
+  Array.from(word).forEach((letter, i) => (rows[[0, 1, 2, 1][i % 4]] += letter));
   return rows;
 }
 
@@ -137,16 +144,16 @@ function signalFactory() {
 }
 
 function scramble(report) {
-  const [top, bottom] = rails(report);
+  const rows = threeRails(report);
   return {
-    kind: "rail",
+    kind: "fence",
     title: "Scramble the report",
     data: { report },
     hint:
-      "The top rail gets the first, third and fifth letters, which gives you " +
-      top +
-      ". Now add the second and fourth letters.",
-    answer: top + bottom,
+      "The top rail gets letters 1 and 5, which gives you " +
+      rows[0] +
+      ". The middle rail gets letters 2, 4, 6 and 8, and the bottom rail gets letters 3 and 7.",
+    answer: rows.join(""),
   };
 }
 
@@ -177,37 +184,50 @@ const vectors = [
   [0, 1],
   [-1, 0],
 ];
-// Work out the shape first, then place it anywhere it fits on the map.
-// With two steps ahead and one turn in each direction the drone travels
-// along two perpendicular directions, with at most three steps on either axis.
-function flight(code) {
-  const facing = pick(headings);
-  const commands = shuffled(["Ahead", "Ahead", "Left", "Right"]);
-  let direction = headings.indexOf(facing),
-    x = 0,
-    y = 0;
-  const path = [[0, 0]];
-  for (const command of commands) {
-    direction = (direction + { Left: 3, Ahead: 0, Right: 1 }[command]) % 4;
-    const [dx, dy] = vectors[direction];
-    x += dx;
-    y += dy;
-    path.push([x, y]);
+const mapSize = 5;
+// Four turns and two steps ahead. Never start facing up, where the drone's
+// left and right match the map. Draw again if a route would leave the map
+// or cross itself, so that every landing square is different.
+function flightPath() {
+  for (;;) {
+    const facing = pick(headings.slice(1));
+    const commands = shuffled(["Ahead", "Ahead", "Left", "Left", "Right", "Right"]);
+    let direction = headings.indexOf(facing),
+      x = 0,
+      y = 0;
+    const path = [[0, 0]];
+    for (const command of commands) {
+      direction = (direction + { Left: 3, Ahead: 0, Right: 1 }[command]) % 4;
+      const [dx, dy] = vectors[direction];
+      x += dx;
+      y += dy;
+      path.push([x, y]);
+    }
+    const fits = [0, 1].every((axis) => {
+      const points = path.map((p) => p[axis]);
+      return Math.max(...points) - Math.min(...points) < mapSize;
+    });
+    if (fits && new Set(path.map(String)).size === path.length) return { facing, commands, path };
   }
+}
+function flight(code) {
+  const { facing, commands, path } = flightPath();
   function offset(axis) {
     const points = path.map((p) => p[axis]);
     const min = Math.min(...points);
-    return pick(range(4 - Math.max(...points) + min)) - min;
+    return pick(range(mapSize - Math.max(...points) + min)) - min;
   }
   const left = offset(0),
     top = offset(1);
-  const cells = path.map(([x, y]) => (y + top) * 4 + x + left);
-  const grid = shuffled(Array.from(alphabet).filter((c) => !code.includes(c))).slice(0, 16);
-  cells.forEach((index, i) => {
-    grid[index] = ("@" + code)[i];
+  const cells = path.map(([x, y]) => (y + top) * mapSize + x + left);
+  // The route and start replace seven tiles. The other 18 come from the 20 unused letters.
+  const spare = shuffled(Array.from(alphabet).filter((c) => !code.includes(c)));
+  const grid = range(mapSize * mapSize).map((i) => {
+    const step = cells.indexOf(i);
+    return step < 0 ? spare.pop() : ("@" + code)[step];
   });
   return {
-    kind: "drone",
+    kind: "flight",
     title: "Guide the relay drone",
     data: { grid: grid.join(""), facing, commands },
     hint:
@@ -242,17 +262,16 @@ function requestPhoto(image, shift) {
 // Removing repeated middle letters ensures the final transposition always changes
 // the shifted ID. All valid shifted IDs are distinct, even across different shifts.
 const photos = images.filter((name) => name[1] !== name[2]);
-// Scrambled location codes give the map four different letters without requiring
-// a guessable dictionary word. Reserve a different route for every team.
-const routes = [...stations, ...images]
-  .filter((word) => new Set(word).size === 4)
-  .map((word) => word[2] + word[0] + word[3] + word[1]);
+// Consonants only, so that a route never spells a word.
+const routeLetters = Array.from("BCDFGHJKLMNPQRSTVWXYZ");
 
 export function generateSets(count) {
   const calls = shuffled(stations),
     weather = shuffled(reports),
     names = shuffled(photos);
-  const available = new Set(routes);
+  const routes = new Set();
+  while (routes.size < count) routes.add(shuffled(routeLetters).slice(0, 6).join(""));
+  const flights = [...routes];
   const makeSignal = signalFactory();
   return range(count).map((i) => {
     const station = calls[i],
@@ -264,11 +283,7 @@ export function generateSets(count) {
       return n !== coded.data.shift && answer !== station && answer !== coded.answer;
     });
     const final = requestPhoto(image, pick(keys));
-    const route = pick(
-      [...available].filter((code) => ![station, coded.answer, final.answer].includes(code)),
-    );
-    available.delete(route);
-    return [callSign(station), makeSignal(), scramble(report), coded, flight(route), final];
+    return [callSign(station), makeSignal(), scramble(report), coded, flight(flights[i]), final];
   });
 }
 
