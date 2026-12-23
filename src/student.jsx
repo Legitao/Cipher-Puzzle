@@ -148,7 +148,10 @@ function Waiting({ data }) {
               Each puzzle is worth 10 points. You can use one hint per puzzle, but it costs 2
               points.
             </li>
-            <li>At the end, your score is converted to 2–6 final points.</li>
+            <li>
+              At the end, your score is converted to 1–5 final points. The first team to finish all
+              six puzzles gets 1 bonus point.
+            </li>
             <li>
               After three wrong answers in a row, you’ll have to wait 5 seconds. If teams tie, the
               faster one wins.
@@ -203,7 +206,8 @@ function Results({ data, session }) {
           {data.score} <small>pts</small>
         </h2>
         <p className="finalPoints">
-          Final points: <strong>{finalPoints(data.score)}</strong> out of 6
+          Final points: <strong>{finalPoints(data.score, data.first)}</strong>
+          {data.first && " (includes 1 bonus point for finishing first)"}
         </p>
         <p>
           {data.solved}/6 puzzles solved · {data.hints} {data.hints === 1 ? "hint" : "hints"} used

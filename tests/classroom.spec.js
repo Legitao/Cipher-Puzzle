@@ -398,7 +398,9 @@ test("two teams, laptop teacher, live projector, hints, reload, grading and earl
     .toBeGreaterThan(200);
   await axe(phone);
   await expect(phone.locator(".total")).toHaveText("58 pts");
-  await expect(phone.locator(".finalPoints")).toHaveText("Final points: 6 out of 6");
+  await expect(phone.locator(".finalPoints")).toHaveText(
+    "Final points: 6 (includes 1 bonus point for finishing first)",
+  );
   await shot(phone, "complete");
   await expect(project.getByRole("row", { name: /Blue Orbit/ })).toContainText("58");
   await shot(project, "projector");
@@ -414,20 +416,20 @@ test("two teams, laptop teacher, live projector, hints, reload, grading and earl
   await expect(tablet.getByRole("heading", { name: "The session is over" })).toBeVisible({
     timeout: 8000,
   });
-  await expect(tablet.locator(".finalPoints")).toHaveText("Final points: 2 out of 6");
+  await expect(tablet.locator(".finalPoints")).toHaveText("Final points: 1");
   await expect(page.getByRole("columnheader", { name: "Final" })).toBeVisible();
   await expect(
     page
       .getByRole("row", { name: /Blue Orbit/ })
       .locator("td")
       .last(),
-  ).toHaveText("6");
+  ).toHaveText("6+1 bonus");
   await expect(
     page
       .getByRole("row", { name: /Fireflies/ })
       .locator("td")
       .last(),
-  ).toHaveText("2");
+  ).toHaveText("1");
   await expect(project.getByRole("columnheader", { name: "Final" })).toHaveCount(0);
   for (const width of [320, 375, 1280]) {
     await page.setViewportSize({ width, height: 800 });

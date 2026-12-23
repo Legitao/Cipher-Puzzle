@@ -1,6 +1,7 @@
 import { generateSets, receiverHint } from "./puzzles.js";
 import { normalize } from "./normalize.js";
 import { solutionFor } from "./solutions.js";
+import { finishedFirst } from "../src/standings.js";
 
 const duration = 600_000;
 const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -108,6 +109,7 @@ function studentView(row) {
     mission: letters || radio || puzzles[0].kind === "filename",
     ...session(row),
     ...progress(row),
+    first: finishedFirst(row.finished, row.earliest, row.started),
     blocked: row.blocked,
     revision: row.revision,
   };
@@ -320,7 +322,8 @@ async function handle(request, env) {
   const auth = await digest(credentials(request, "team"));
   const load = () =>
     one(
-      `SELECT t.*,s.started,s.ended,${now} AS time FROM teams t JOIN sessions s ON s.code=t.session WHERE t.auth=?`,
+      `SELECT t.*,s.started,s.ended,${now} AS time,
+      (SELECT MIN(finished) FROM teams WHERE session=t.session) AS earliest FROM teams t JOIN sessions s ON s.code=t.session WHERE t.auth=?`,
       auth,
     );
   const row = await load();

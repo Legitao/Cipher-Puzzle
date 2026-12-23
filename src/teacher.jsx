@@ -299,7 +299,8 @@ function Board({ data, project }) {
                   </td>
                   {showFinal && (
                     <td>
-                      <b>{finalPoints(t.score)}</b>
+                      <b>{finalPoints(t.score, t.first)}</b>
+                      {t.first && <small className="bonus">+1 bonus</small>}
                     </td>
                   )}
                 </tr>
@@ -526,7 +527,7 @@ export function Teacher({ room, project, preview }) {
               {waiting
                 ? "Share the session code on the projector. Give each team a different private code before you start."
                 : closed
-                  ? "Final points: 0 or below = 2 · 1–22 = 3 · 23–37 = 4 · 38–52 = 5 · 53–60 = 6."
+                  ? "Final points: 0 or below = 1 · 1–22 = 2 · 23–37 = 3 · 38–52 = 4 · 53–60 = 5. The first team to finish all six puzzles gets 1 bonus point, already included."
                   : "Each solve earns 10 points. Each hint costs 2. Faster finishes break ties."}
             </p>
           )}

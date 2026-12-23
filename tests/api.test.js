@@ -476,3 +476,30 @@ test("pre-update Python questions keep their answers and receive the while-loop 
   assert.equal(result.score, 58);
   assert.ok(result.finished);
 });
+
+test("students see the finishing bonus only when their team finished first", async () => {
+  const { room, join } = await create(3);
+  const students = [0, 1, 2].map(() => runtime.client());
+  for (const [i, student] of students.entries()) await student("join", join(i));
+  await teacher("teacher/start", room);
+  for (const student of students.slice(0, 2)) {
+    let row = await student("team");
+    assert.equal(row.first, false);
+    for (let i = 0; i < 6; i++) row = await student("answer", submit(row));
+    assert.ok(row.finished);
+  }
+  const { started } = await students[0]("team");
+  const finish = (seat, ms) =>
+    runtime.db
+      .prepare("UPDATE teams SET finished=? WHERE session=? AND seat=?")
+      .bind(started + ms, room.code, seat)
+      .run();
+  const flags = () => Promise.all(students.map(async (s) => (await s("team")).first));
+  await finish(1, 9000);
+  await finish(2, 7000);
+  assert.deepEqual(await flags(), [false, true, false]);
+  await finish(1, 7900);
+  assert.deepEqual(await flags(), [true, true, false]);
+  await teacher("teacher/end", room);
+  await teacher("teacher/delete", room);
+});

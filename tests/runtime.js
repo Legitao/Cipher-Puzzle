@@ -12,6 +12,7 @@ export async function local() {
           modules: [
             "server/worker.js",
             "src/morse.js",
+            "src/standings.js",
             "server/puzzles.js",
             "server/normalize.js",
             "server/solutions.js",

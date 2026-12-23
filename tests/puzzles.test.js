@@ -188,23 +188,40 @@ test("scores outrank time, tied seconds share rank, unused seats stay off the bo
   );
 });
 
-test("scores convert to whole final points from 2 to 6", () => {
+test("scores convert to 1-5 final points, plus one for finishing first", () => {
   const cases = [
-    [-2, 2],
-    [0, 2],
-    [1, 3],
-    [6, 3],
-    [10, 3],
-    [22, 3],
-    [23, 4],
-    [30, 4],
-    [37, 4],
-    [38, 5],
-    [50, 5],
-    [52, 5],
-    [53, 6],
-    [54, 6],
-    [60, 6],
+    [-2, 1],
+    [0, 1],
+    [1, 2],
+    [6, 2],
+    [10, 2],
+    [22, 2],
+    [23, 3],
+    [30, 3],
+    [37, 3],
+    [38, 4],
+    [50, 4],
+    [52, 4],
+    [53, 5],
+    [54, 5],
+    [60, 5],
   ];
-  for (const [score, points] of cases) assert.equal(finalPoints(score), points, "score " + score);
+  for (const [score, points] of cases) {
+    assert.equal(finalPoints(score), points, "score " + score);
+    assert.equal(finalPoints(score, true), points + 1, "first with score " + score);
+  }
+});
+
+test("the bonus goes to the earliest finisher, is shared in a tied second, and needs a finish", () => {
+  const first = (...finishes) =>
+    rankTeams({
+      started: 2000,
+      teams: finishes.map((finished, i) => ({ seat: i, name: "T" + i, score: 10 * i, finished })),
+    })
+      .filter((t) => t.first)
+      .map((t) => t.name)
+      .sort();
+  assert.deepEqual(first(9000, 12000, null), ["T0"]);
+  assert.deepEqual(first(9001, 9999, 10000), ["T0", "T1"]);
+  assert.deepEqual(first(null, null), []);
 });
