@@ -11,3 +11,10 @@ export function rankTeams({ teams, started }) {
       return { ...t, rank };
     });
 }
+
+// Convert a game score (up to 60) to 2-6 class points. Two is for taking part,
+// and any score above zero earns at least three.
+export function finalPoints(score) {
+  if (score <= 0) return 2;
+  return 3 + [23, 38, 53].filter((cutoff) => score >= cutoff).length;
+}

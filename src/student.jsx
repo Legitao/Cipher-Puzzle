@@ -12,6 +12,7 @@ import {
   UsersRound,
   Hash,
 } from "lucide-react";
+import { finalPoints } from "./standings";
 import { Briefing, Recovered, PuzzleForm, PuzzleHeading } from "./mission";
 import {
   Header,
@@ -147,6 +148,7 @@ function Waiting({ data }) {
               Each puzzle is worth 10 points. You can use one hint per puzzle, but it costs 2
               points.
             </li>
+            <li>At the end, your score is converted to 2–6 final points.</li>
             <li>
               After three wrong answers in a row, you’ll have to wait 5 seconds. If teams tie, the
               faster one wins.
@@ -200,6 +202,9 @@ function Results({ data, session }) {
         <h2 className="total">
           {data.score} <small>pts</small>
         </h2>
+        <p className="finalPoints">
+          Final points: <strong>{finalPoints(data.score)}</strong> out of 6
+        </p>
         <p>
           {data.solved}/6 puzzles solved · {data.hints} {data.hints === 1 ? "hint" : "hints"} used
           {data.finished && " · Finished in " + clock(data.finished - data.started)}

@@ -1,6 +1,6 @@
 import { createPortal } from "react-dom";
 import { PuzzlePreview } from "./preview";
-import { rankTeams } from "./standings";
+import { rankTeams, finalPoints } from "./standings";
 import React, { useState, useEffect } from "react";
 import {
   Eye,
@@ -200,6 +200,7 @@ function Tickets({ data, act, busy }) {
 
 function Board({ data, project }) {
   const waiting = data.phase === "waiting";
+  const showFinal = !project && data.phase === "closed";
   const teams = rankTeams(data);
   const [page, setPage] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -274,6 +275,7 @@ function Board({ data, project }) {
               <th>Hints</th>
               <th>Time</th>
               <th>Pts</th>
+              {showFinal && <th>Final</th>}
             </tr>
           </thead>
           <tbody>
@@ -295,6 +297,11 @@ function Board({ data, project }) {
                   <td>
                     <b>{t.score}</b>
                   </td>
+                  {showFinal && (
+                    <td>
+                      <b>{finalPoints(t.score)}</b>
+                    </td>
+                  )}
                 </tr>
               );
             })}
@@ -518,7 +525,9 @@ export function Teacher({ room, project, preview }) {
             <p className="caption">
               {waiting
                 ? "Share the session code on the projector. Give each team a different private code before you start."
-                : "Each solve earns 10 points. Each hint costs 2. Faster finishes break ties."}
+                : closed
+                  ? "Final points: 0 or below = 2 · 1–22 = 3 · 23–37 = 4 · 38–52 = 5 · 53–60 = 6."
+                  : "Each solve earns 10 points. Each hint costs 2. Faster finishes break ties."}
             </p>
           )}
         </>

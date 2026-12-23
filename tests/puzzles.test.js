@@ -163,7 +163,7 @@ test("accept equivalent answers and reject incomplete or malformed entries", () 
   }
 });
 
-import { rankTeams } from "../src/standings.js";
+import { rankTeams, finalPoints } from "../src/standings.js";
 test("scores outrank time, tied seconds share rank, unused seats stay off the board", () => {
   const result = rankTeams({
     started: 2000,
@@ -186,4 +186,25 @@ test("scores outrank time, tied seconds share rank, unused seats stay off the bo
       ["Last", 5],
     ],
   );
+});
+
+test("scores convert to whole final points from 2 to 6", () => {
+  const cases = [
+    [-2, 2],
+    [0, 2],
+    [1, 3],
+    [6, 3],
+    [10, 3],
+    [22, 3],
+    [23, 4],
+    [30, 4],
+    [37, 4],
+    [38, 5],
+    [50, 5],
+    [52, 5],
+    [53, 6],
+    [54, 6],
+    [60, 6],
+  ];
+  for (const [score, points] of cases) assert.equal(finalPoints(score), points, "score " + score);
 });
