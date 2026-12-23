@@ -178,8 +178,7 @@ export const letterTopics = {
         <p>
           The drone starts out facing the way the arrow points. <strong>Ahead</strong> means move
           forward one square. <strong>Left</strong> or <strong>Right</strong> means make a quarter
-          turn that way, then move forward one square. Turn from the drone’s point of view, not
-          yours. It stays facing that way for the next command.
+          turn that way, then move forward one square.
         </p>
         <Example>
           If the drone is facing <strong>down ↓</strong>, a left turn points it toward the{" "}
