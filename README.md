@@ -4,9 +4,9 @@ A research balloon has one last chance to send a storm photograph. In this Engli
 
 [Student entry](docs/Join.png) · [Puzzle](docs/Puzzle.png) · [Helpful Knowledge](docs/Knowledge.png) · [Teacher dashboard](docs/Teacher.png) · [Teacher preview](docs/Preview.png) · [Projector standings](docs/Projector.png)
 
-The screenshots use disposable local test sessions. Their QR and codes are examples.
+Share the [student link](https://codebreaker-challenge.zhutaosx.workers.dev/) with teams. This repository contains the puzzle generators, answer checks and worked examples. Each session creates fresh puzzles on the server. Anyone who reads the source can learn the methods, so remind teams to use only the help in the app during the round.
 
-**Keep this repository private.** It contains the puzzle generators, answer checks and worked solutions. Share the [student link](https://codebreaker-challenge.zhutaosx.workers.dev/) with teams. The teacher key, team records and scores stay outside Git.
+The teacher key, team records and scores stay outside Git. The screenshots and test fixtures use sample data. Keep your own `.dev.vars`, database exports and team codes private.
 
 ## Preview all six puzzles
 
