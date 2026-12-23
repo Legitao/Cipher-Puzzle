@@ -129,8 +129,6 @@ test("full playthrough, single hint, stale submission and final answer checking"
     assert.deepEqual((await student("team")).puzzle, row.puzzle);
     assert.equal(row.solved, i);
     if (i === 1) {
-      assert.equal(row.voting, false);
-      assert.equal(row.twoRails, false);
       assert.equal(row.puzzle.kind, "repair");
       assert.deepEqual(Object.keys(row.puzzle.data).sort(), ["bits", "direction", "mask"]);
       const [rotated, output] = solve(row.puzzle).split("/");
@@ -377,8 +375,6 @@ test("an existing session can still play its assigned voting puzzle and see the 
   await student("join", join(0));
   const lobby = await student("team");
   assert.equal(lobby.letters, true);
-  assert.equal(lobby.voting, true);
-  assert.equal(lobby.twoRails, true);
   await teacher("teacher/start", room);
   let row = await student("team");
   for (const saved of votingRound) {
@@ -392,7 +388,7 @@ test("an existing session can still play its assigned voting puzzle and see the 
   assert.equal(row.recovered, votingRound.at(-1).data.image);
 });
 
-test("a saved radio session keeps its original guide, six puzzles, score and photo", async () => {
+test("a saved radio session keeps its original six puzzles, score and photo", async () => {
   const { room, join } = await create(1);
   const student = runtime.client();
   await runtime.db

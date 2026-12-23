@@ -42,8 +42,8 @@ export function Alphabet() {
   );
 }
 
-// The examples are independent of the team's data. The handout prints the
-// shared ASCII table once. The last question brings it back on screen.
+// The examples are independent of the team's data. The last
+// question brings the ASCII table back on screen.
 export const radioTopics = {
   battery: {
     title: "Counting in binary",
@@ -161,29 +161,6 @@ export const radioTopics = {
     ),
   },
 };
-
-export function RadioGuide() {
-  return (
-    <div className="cs-reference radioGuide">
-      {Object.entries(radioTopics).map(([kind, topic], i) => (
-        <section key={kind}>
-          <h3>
-            <span aria-hidden="true">{i + 1}</span>
-            {topic.title}
-          </h3>
-          {topic.body}
-          {kind === "battery" && (
-            <div className="weightKey" aria-label="Eight binary place values" role="group">
-              {[128, 64, 32, 16, 8, 4, 2, 1].map((n) => (
-                <b key={n}>{n}</b>
-              ))}
-            </div>
-          )}
-        </section>
-      ))}
-    </div>
-  );
-}
 
 export function RadioReference({ kind }) {
   return (

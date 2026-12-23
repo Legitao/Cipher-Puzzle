@@ -1,6 +1,6 @@
 import React from "react";
-import { radioTopics, RadioGuide, RadioReference } from "./radio-guide";
-import { letterTopics, LetterGuide, LetterReference } from "./letter-guide";
+import { radioTopics, RadioReference } from "./radio-guide";
+import { letterTopics, LetterReference } from "./letter-guide";
 import { BookOpen } from "lucide-react";
 
 const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
@@ -20,7 +20,7 @@ function Example({ children }) {
   );
 }
 
-// Keep the handout and the on-screen lessons in sync. Examples use fixed data,
+// Examples use fixed data,
 // so they never reveal a team's answer or depend on a paid hint.
 const topics = {
   filename: {
@@ -227,37 +227,6 @@ const topics = {
     ),
   },
 };
-
-function GuideTopic({ kind }) {
-  const { title, body } = topics[kind];
-  return (
-    <>
-      <h3>{title}</h3>
-      {body}
-    </>
-  );
-}
-
-export function CSGuide({ previous = false, radio = false, voting = false, twoRails = false }) {
-  if (radio) return <RadioGuide />;
-  if (!previous) return <LetterGuide voting={voting} twoRails={twoRails} />;
-  return (
-    <div className="cs-reference">
-      <GuideTopic kind="filename" />
-      <GuideTopic kind="flags" />
-      <div className="referencePair">
-        <div>
-          <GuideTopic kind="memory" />
-        </div>
-        <div>
-          <GuideTopic kind="pixels" />
-        </div>
-      </div>
-      <GuideTopic kind="link" />
-      <GuideTopic kind="signal" />
-    </div>
-  );
-}
 
 export function KnowledgePanel({ kind, preview }) {
   const { title, body } = letterTopics[kind] || radioTopics[kind] || topics[kind];

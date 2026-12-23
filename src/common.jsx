@@ -1,4 +1,3 @@
-import { CSGuide } from "./cs-guide";
 import React, { useEffect, useState, useRef, useCallback } from "react";
 import {
   BookOpen,
@@ -153,7 +152,7 @@ export function Info() {
     </div>
   );
 }
-export function Header({ teacher = false, classic = false, showGuide = true, children }) {
+export function Header({ teacher = false, showGuide = false, children }) {
   return (
     <header>
       <div className="top">
@@ -165,7 +164,7 @@ export function Header({ teacher = false, classic = false, showGuide = true, chi
           {showGuide && (
             <button className="link" onClick={() => document.getElementById("guide").showModal()}>
               <BookOpen />
-              {classic ? "Cipher guide" : "CS guide"}
+              Cipher guide
             </button>
           )}
           {teacher ? (
@@ -298,34 +297,23 @@ function GuideContent() {
     </>
   );
 }
-export function Guide({
-  classic = false,
-  previous = false,
-  radio = false,
-  voting = false,
-  twoRails = false,
-}) {
-  const title = classic ? "Cipher guide" : "CS guide";
-  const legacyHandout = classic || previous || radio || voting;
+// Only the original four-digit rounds use this. Newer puzzles explain themselves.
+export function Guide() {
   return (
-    <dialog id="guide" aria-label={title}>
-      {legacyHandout && (
-        <div className="printonly">
-          <span className="brand">
-            <img alt="" src="/mark.svg" />
-            Codebreaker Challenge
-          </span>
-          <span>Team _______________________</span>
-        </div>
-      )}
+    <dialog id="guide" aria-label="Cipher guide">
+      <div className="printonly">
+        <span className="brand">
+          <img alt="" src="/mark.svg" />
+          Codebreaker Challenge
+        </span>
+        <span>Team _______________________</span>
+      </div>
       <div className="row">
-        <h2>{classic ? title : "Computer science guide"}</h2>
+        <h2>Cipher guide</h2>
         <div className="actions">
-          {legacyHandout && (
-            <button className="icon" aria-label={"Print " + title} onClick={() => window.print()}>
-              <Printer />
-            </button>
-          )}
+          <button className="icon" aria-label="Print Cipher guide" onClick={() => window.print()}>
+            <Printer />
+          </button>
           <button
             className="icon"
             aria-label="Close guide"
@@ -335,11 +323,7 @@ export function Guide({
           </button>
         </div>
       </div>
-      {classic ? (
-        <GuideContent />
-      ) : (
-        <CSGuide previous={previous} radio={radio} voting={voting} twoRails={twoRails} />
-      )}
+      <GuideContent />
     </dialog>
   );
 }

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
-import { Guide, Header } from "./common";
+import { Header } from "./common";
 import { Student } from "./student";
 import { Teacher } from "./teacher";
 import "./styles.css";
@@ -35,7 +35,7 @@ function App() {
   }, [page, preview]);
   return (
     <>
-      {teacher && !project && <Header teacher showGuide={!preview} />}
+      {teacher && !project && <Header teacher />}
       {teacher ? (
         <Teacher
           key={route}
@@ -46,7 +46,6 @@ function App() {
       ) : (
         <Student key={route} room={page === "join" ? room : ""} />
       )}
-      {teacher && !project && !preview && <Guide />}
     </>
   );
 }

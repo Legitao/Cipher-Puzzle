@@ -22,7 +22,7 @@ Open [Puzzle preview](https://codebreaker-challenge.zhutaosx.workers.dev/#teache
 
 Open the [teacher dashboard](https://codebreaker-challenge.zhutaosx.workers.dev/#teacher) and sign in with your existing teacher key. Choose **New session**. Distribute the private team codes and project the session QR. The [student link](https://codebreaker-challenge.zhutaosx.workers.dev/) is also suitable for a class page. A team needs both a session code and its own private code to enter.
 
-All newly created sessions and teacher previews use the six challenges below. A session keeps the set assigned when it was created, even if it is still in the lobby. To run this round, create a new session and use its new codes. A team in a saved lobby sees the guide for its own round. The teacher key and database are separate from this source package.
+All newly created sessions and teacher previews use the six challenges below. A session keeps the set assigned when it was created, even if it is still in the lobby. To run this round, create a new session and use its new codes. The teacher key and database are separate from this source package.
 
 ## Run a private rehearsal
 
@@ -48,8 +48,6 @@ This generates a private local teacher key on first use, applies the migrations 
 The local server is loopback-only. A QR generated during a local rehearsal points to the computer's own loopback address and will not connect a separate phone. Use browser emulation for the rehearsal. Keep development and preview servers private. For a multi-device rehearsal use a new session on the live site.
 
 ## Running the activity
-
-Before the round, students can review the **CS guide** on the join screen or in the lobby.
 
 During the round, students see the question first, followed by **How it works** and the puzzle data. Each explanation introduces the terms students need and shows a small example using separate data. It costs no points. Students can still request one optional hint for 2 points per puzzle.
 

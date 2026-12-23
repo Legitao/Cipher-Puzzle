@@ -164,10 +164,15 @@ function Waiting({ data }) {
             </li>
           </ul>
         </div>
-        <button className="secondary" onClick={() => document.getElementById("guide").showModal()}>
-          <BookOpen />
-          Look over the {data.mission ? "CS guide" : "cipher guide"}
-        </button>
+        {!data.mission && (
+          <button
+            className="secondary"
+            onClick={() => document.getElementById("guide").showModal()}
+          >
+            <BookOpen />
+            Look over the cipher guide
+          </button>
+        )}
       </section>
     </main>
   );
@@ -334,20 +339,11 @@ export function Student({ room }) {
   const { data, refresh } = session;
   const time = useTime(data, refresh);
   const classic = data?.mission === false;
-  const showGuide = !data?.puzzle?.kind;
   return (
     <>
-      <Header classic={classic} showGuide={showGuide} />
+      <Header showGuide={classic} />
       <StudentView session={session} time={time} room={room} />
-      {showGuide && (
-        <Guide
-          classic={classic}
-          radio={data?.radio}
-          voting={data?.voting}
-          twoRails={data?.twoRails}
-          previous={data?.mission && !data?.radio && !data?.letters}
-        />
-      )}
+      {classic && <Guide />}
     </>
   );
 }

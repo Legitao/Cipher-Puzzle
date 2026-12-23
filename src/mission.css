@@ -575,12 +575,6 @@ nav a:only-child::before {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-#guide:has(.cs-reference) {
-  width: min(715px, 94vw);
-}
-#guide:has(.cs-reference) h2 {
-  font-size: clamp(21px, 4vw, 28px);
-}
 #guide .actions {
   flex-wrap: nowrap;
   gap: 3px;
@@ -813,48 +807,6 @@ nav a:only-child::before {
   }
 }
 @media print {
-  body:has(#guide[open]) main {
-    display: none !important;
-  }
-  #guide:has(.cs-reference) {
-    width: 100%;
-    margin: 0;
-    inset: auto;
-  }
-  #guide:has(.cs-reference) .printonly {
-    margin-bottom: 12px;
-    padding-bottom: 6px;
-  }
-  #guide:has(.cs-reference) h2 {
-    font-size: 18pt;
-  }
-  #guide .cs-reference h3 {
-    font-size: 12pt;
-    margin-top: 10px;
-  }
-  #guide .cs-reference p {
-    margin: 4px 0 6px;
-  }
-  #guide .cs-reference .formula {
-    padding: 5px 8px;
-  }
-  #guide .cs-reference .bitExample :is(th, td) {
-    padding-block: 3px;
-    font-size: 10.5pt;
-  }
-  #guide .cs-reference .rleExample {
-    padding: 4px 0;
-  }
-  #guide .cs-reference .rleExample span {
-    margin: 3px 0;
-  }
-  #guide .cs-reference .pythonRef dt {
-    font-size: 10pt;
-  }
-  #guide .cs-reference .pythonRef {
-    margin-top: 5px;
-    gap: 3px 11px;
-  }
   .cs-reference {
     font-size: 10pt;
     line-height: 1.32;

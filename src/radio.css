@@ -104,25 +104,6 @@
   color: #1d3785;
   font-weight: 800;
 }
-.radioGuide h3 {
-  display: flex;
-  gap: 9px;
-  align-items: center;
-}
-.radioGuide h3 span {
-  display: inline-grid;
-  place-items: center;
-  width: 25px;
-  height: 25px;
-  flex-shrink: 0;
-  background: var(--sun);
-  border: 1.5px solid var(--ink);
-  border-radius: 50%;
-  font:
-    750 14px "DM Sans",
-    sans-serif;
-  color: var(--ink);
-}
 .dataCard,
 .pairBox {
   background: #faf9f4;
@@ -385,40 +366,6 @@
   }
   .weightKey b {
     font-size: 13px;
-  }
-}
-@media print {
-  #guide .radioGuide h3 {
-    margin: 12px 0 5px;
-    font-size: 12.5pt;
-  }
-  #guide .radioGuide h3 span {
-    height: 21px;
-    width: 21px;
-    font-size: 12px;
-  }
-  #guide .radioGuide :is(.radioAscii, .hexKey, .weightKey, .letterStrip, .maskKey, .radioSteps) {
-    margin-block: 6px;
-  }
-  #guide
-    .radioGuide
-    :is(.hexKey span, .maskKey span, .weightKey b, .letterStrip b, .radioAscii div) {
-    padding: 3px 0;
-    font-size: 10pt;
-  }
-  #guide .radioGuide .hexKey span {
-    flex-direction: row;
-    gap: 8px;
-  }
-  #guide .radioGuide .radioAscii div {
-    gap: 0;
-  }
-  #guide .radioGuide .radioSteps li + li {
-    margin-top: 1px;
-  }
-  #guide .radioGuide section {
-    break-inside: avoid;
-    print-color-adjust: exact;
   }
 }
 /* Bit positions line up across both inputs and both sets of switches. */

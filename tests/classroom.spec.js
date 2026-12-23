@@ -17,10 +17,14 @@ import {
 
 const key = () => parseEnv(readFileSync(".dev.vars", "utf8")).TEACHER_KEY;
 const button = (page, name) => page.getByRole("button", { name, exact: true });
+// Each puzzle explains itself in "How it works", so no page offers a guide.
+async function noGuide(page) {
+  await expect(page.getByRole("button", { name: /(cs|cipher) guide/i })).toHaveCount(0);
+  await expect(page.locator("#guide")).toHaveCount(0);
+}
 async function verifyKnowledge(page, i) {
   const panel = page.locator("#knowledge");
-  await expect(button(page, "CS guide")).toHaveCount(0);
-  await expect(page.locator("#guide")).toHaveCount(0);
+  await noGuide(page);
   await expect(button(page, "How it works")).toHaveCount(0);
   await expect(
     page.locator('[aria-controls="knowledge"], #knowledge button, #knowledge details'),
@@ -124,7 +128,9 @@ async function login(page) {
   await expect(button(page, "New session")).toBeVisible();
 }
 
-test("English join page and on-screen CS guide scale from phone to laptop", async ({ page }) => {
+test("English join page scales from phone to laptop and has no separate guide", async ({
+  page,
+}) => {
   await page.goto("/");
   await expect(button(page, "Join session")).toBeVisible();
   await axe(page);
@@ -133,27 +139,7 @@ test("English join page and on-screen CS guide scale from phone to laptop", asyn
     await noOverflow(page);
     if ([390, 1366].includes(width)) await shot(page, "entry" + width);
   }
-  await button(page, "CS guide").click();
-  await expect(button(page, "Print CS guide")).toHaveCount(0);
-  await expect(page.getByRole("dialog").getByRole("heading", { level: 3 })).toHaveText(
-    knowledgeTopics.map((t, i) => String(i + 1) + t),
-  );
-  await expect(page.locator("#guide .guideExample")).toHaveCount(6);
-  await expect(page.locator("#guide .morseChart b")).toHaveCount(26);
-  await expect(page.locator("#guide .railDemo b")).toHaveText([..."WEATHER"]);
-  await expect(page.locator("#guide")).not.toContainText(noBases);
-  for (const width of [320, 375, 768, 1366]) {
-    await page.setViewportSize({ width, height: 768 });
-    await noOverflow(page);
-    const guide = page.locator("#guide");
-    expect(await guide.evaluate((node) => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(
-      1,
-    );
-    if (width === 375 || width === 1366) await shot(page, "guide" + width);
-  }
-  await axe(page);
-  await page.keyboard.press("Escape");
-  await expect(button(page, "CS guide")).toBeFocused();
+  await noGuide(page);
 });
 
 test("two teams, laptop teacher, live projector, hints, reload, grading and early close", async ({
@@ -201,6 +187,8 @@ test("two teams, laptop teacher, live projector, hints, reload, grading and earl
     join(tablet, room, tickets[1], "Fireflies"),
   ]);
   await shot(phone, "waiting");
+  await noGuide(phone);
+  await noGuide(page);
   await expect(page.getByText("Fireflies")).toBeVisible();
   await shot(page, "teacher");
   await page.getByRole("link", { name: "Preview puzzles" }).click();

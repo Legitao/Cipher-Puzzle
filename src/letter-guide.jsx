@@ -72,7 +72,6 @@ function RailDemo({ word, rows, label }) {
 }
 
 // Students see a worked example with unrelated data before each puzzle.
-// The lobby guide shares these explanations and needs only one alphabet strip.
 export const letterTopics = {
   morse: {
     title: "Reading Morse code",
@@ -209,24 +208,6 @@ export const letterTopics = {
 // The longer flight puzzle follows the same rules on a bigger map.
 letterTopics.flight = letterTopics.drone;
 
-export function LetterGuide({ voting = false, twoRails = false }) {
-  const hidden = [voting ? "repair" : "vote", twoRails ? "fence" : "rail", "flight"];
-  return (
-    <div className="cs-reference radioGuide letterGuide">
-      {Object.entries(letterTopics)
-        .filter(([kind]) => !hidden.includes(kind))
-        .map(([kind, topic], i) => (
-          <section key={kind}>
-            <h3>
-              <span aria-hidden="true">{i + 1}</span>
-              {topic.title}
-            </h3>
-            {topic.body}
-          </section>
-        ))}
-    </div>
-  );
-}
 export function LetterReference({ kind }) {
   return (
     <>
