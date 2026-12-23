@@ -26,16 +26,11 @@ All newly created sessions and teacher previews use the six challenges below. A 
 
 ## Run a private rehearsal
 
-Use Node.js 24 LTS and npm. If you received a Git bundle, clone it first.
+Use Git, Node.js 24 LTS and npm. To run a local copy, clone the repository and start the preview.
 
 ```sh
-git clone codebreaker-challenge.bundle codebreaker-challenge
-cd codebreaker-challenge
-```
-
-From the project directory, run
-
-```sh
+git clone https://github.com/Legitao/Cipher-Puzzle.git
+cd Cipher-Puzzle
 npm ci
 npm run preview
 ```
